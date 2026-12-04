@@ -27,7 +27,8 @@ jobs:
           SENDER_PASSWORD: ${{ secrets.SENDER_PASSWORD }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_API_BASE: ${{ secrets.OPENAI_API_BASE }}
-          LLM_MODEL: ${{ vars.LLM_MODEL || 'THUDM/GLM-4-9B-0414' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'GPT-6.1-Sol' }}
+          LLM_API_MODE: ${{ vars.LLM_API_MODE || 'response' }}
           CUSTOM_CONFIG: ${{ vars.CUSTOM_CONFIG }}
         run: |
           if [ -n "$CUSTOM_CONFIG" ]; then

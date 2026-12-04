@@ -15,9 +15,9 @@ llm:
   api:
     key: ${oc.env:OPENAI_API_KEY}
     base_url: ${oc.env:OPENAI_API_BASE}
-  api_mode: chat_completion
+  api_mode: ${oc.env:LLM_API_MODE,response}
   generation_kwargs:
-    model: ${oc.env:LLM_MODEL,THUDM/GLM-4-9B-0414}
+    model: ${oc.env:LLM_MODEL,GPT-6.1-Sol}
     max_tokens: 1024
   language: Chinese
 
