@@ -28,7 +28,7 @@ source:
 
 executor:
   debug: ${oc.env:DEBUG,null}
-  send_empty: false
+  send_empty: true
   max_paper_num: 30
   source: ["arxiv"]
   reranker: local

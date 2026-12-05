@@ -2,12 +2,15 @@ name: Send emails daily
 on:
   workflow_dispatch:
   schedule:
-    # 08:00 Asia/Shanghai = 00:00 UTC
-    - cron: '0 0 * * *'
+    # 08:07 Asia/Shanghai = 00:07 UTC; avoid the busy start of the hour.
+    - cron: '7 0 * * *'
 
 jobs:
   calculate-and-send:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TZ: Asia/Shanghai
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -34,4 +37,35 @@ jobs:
           if [ -n "$CUSTOM_CONFIG" ]; then
             printf '%s\n' "$CUSTOM_CONFIG" > config/custom.yaml
           fi
-          uv run src/zotero_arxiv_daily/main.py
+          set -o pipefail
+          uv run src/zotero_arxiv_daily/main.py 2>&1 | tee "$RUNNER_TEMP/daily-run.log"
+
+      - name: Publish daily result
+        if: always()
+        env:
+          PIPELINE_STATUS: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          log = Path(os.environ["RUNNER_TEMP"]) / "daily-run.log"
+          text = log.read_text(errors="replace") if log.exists() else ""
+          text = re.sub(r"\x1b\[[0-9;]*m", "", text)
+          markers = (
+              "Fetched ", "Retrieved ", "Total ", "No arxiv papers found",
+              "No new papers found", "Sending email...", "Email sent successfully",
+          )
+          result = [line.split(" - ", 1)[-1] for line in text.splitlines()
+                    if any(marker in line for marker in markers)]
+          now = datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(timespec="seconds")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("## Daily arXiv result\n\n")
+              summary.write("- Schedule: 08:07 Asia/Shanghai (GitHub may delay execution).\n")
+              summary.write(f"- Finished: {now}\n- Pipeline status: {os.environ['PIPELINE_STATUS']}\n")
+              for line in result:
+                  summary.write(f"- {line}\n")
+          PY
