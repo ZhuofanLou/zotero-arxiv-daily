@@ -1,7 +1,13 @@
 zotero:
   user_id: ${oc.env:ZOTERO_ID}
   api_key: ${oc.env:ZOTERO_KEY}
-  include_path: null
+  include_path:
+    - "可控视频生成"
+    - "可控视频生成/**"
+    - "World Model"
+    - "World Model/**"
+    - "Forcing Series"
+    - "Forcing Series/**"
   ignore_path: null
 
 email:

@@ -56,7 +56,7 @@ jobs:
           text = log.read_text(errors="replace") if log.exists() else ""
           text = re.sub(r"\x1b\[[0-9;]*m", "", text)
           markers = (
-              "Fetched ", "Retrieved ", "Total ", "No arxiv papers found",
+              "Fetched ", "Selected ", "Retrieved ", "Total ", "No arxiv papers found",
               "No new papers found", "Sending email...", "Email sent successfully",
           )
           result = [line.split(" - ", 1)[-1] for line in text.splitlines()
