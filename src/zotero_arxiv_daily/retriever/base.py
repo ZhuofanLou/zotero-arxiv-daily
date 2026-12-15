@@ -21,6 +21,9 @@ class BaseRetriever(ABC):
     def convert_to_paper(self, raw_paper:RawPaperItem) -> Paper | None:
         pass
 
+    def enrich(self, paper: Paper) -> None:
+        """Optionally fetch extra data for shortlisted papers before summarizing."""
+
     def retrieve_papers(self) -> list[Paper]:
         raw_papers = self._retrieve_raw_papers()
         logger.info("Processing papers...")

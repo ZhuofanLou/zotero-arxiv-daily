@@ -2,26 +2,54 @@ name: Send emails daily
 on:
   workflow_dispatch:
   schedule:
-    # 08:07 Asia/Shanghai = 00:07 UTC; avoid the busy start of the hour.
-    - cron: '7 0 * * *'
+    # Beijing 08:00, with retries at 09:37 and 16:37.
+    - cron: '0 0 * * *'
+    - cron: '37 1,8 * * *'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: daily-paper-email
+  cancel-in-progress: false
 
 jobs:
   calculate-and-send:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     env:
       TZ: Asia/Shanghai
     steps:
+      - name: Check for an accepted delivery since 08:00 Beijing
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # UTC midnight is 08:00 in Beijing. Use the same window for late and manual runs.
+          receipt="daily-sent-$(date -u +%F)"
+          sent=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$receipt" --jq '.total_count')
+          [[ "$sent" =~ ^[0-9]+$ ]]
+          echo "receipt=$receipt" >> "$GITHUB_OUTPUT"
+          if (( sent > 0 )); then
+            echo "Already sent ($receipt); skipping duplicate." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/checkout@v6
         with:
-          repository: ${{ vars.REPOSITORY || github.repository }}
-          ref: ${{ vars.REF || github.ref_name }}
+          persist-credentials: false
 
       - name: Setup uv
+        if: steps.guard.outputs.skip != 'true'
         uses: astral-sh/setup-uv@v7
 
       - name: Run script
+        if: steps.guard.outputs.skip != 'true'
         env:
           ZOTERO_ID: ${{ secrets.ZOTERO_ID }}
           ZOTERO_KEY: ${{ secrets.ZOTERO_KEY }}
@@ -33,15 +61,26 @@ jobs:
           LLM_MODEL: ${{ vars.LLM_MODEL || 'GPT-6.1-Sol' }}
           LLM_API_MODE: ${{ vars.LLM_API_MODE || 'response' }}
           CUSTOM_CONFIG: ${{ vars.CUSTOM_CONFIG }}
+          DAILY_RECEIPT: ${{ runner.temp }}/delivery.txt
         run: |
           if [ -n "$CUSTOM_CONFIG" ]; then
             printf '%s\n' "$CUSTOM_CONFIG" > config/custom.yaml
           fi
           set -o pipefail
-          uv run src/zotero_arxiv_daily/main.py 2>&1 | tee "$RUNNER_TEMP/daily-run.log"
+          uv run --frozen src/zotero_arxiv_daily/main.py 2>&1 | tee "$RUNNER_TEMP/daily-run.log"
+          test -s "$DAILY_RECEIPT"
+
+      - name: Record accepted delivery
+        if: always() && steps.guard.outcome == 'success' && steps.guard.outputs.skip != 'true' && !cancelled()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.guard.outputs.receipt }}
+          path: ${{ runner.temp }}/delivery.txt
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Publish daily result
-        if: always()
+        if: always() && steps.guard.outputs.skip != 'true'
         env:
           PIPELINE_STATUS: ${{ job.status }}
         run: |
@@ -58,13 +97,14 @@ jobs:
           markers = (
               "Fetched ", "Selected ", "Retrieved ", "Total ", "No arxiv papers found",
               "No new papers found", "Sending email...", "Email sent successfully",
+              "Shortlisted ", "Generated ",
           )
           result = [line.split(" - ", 1)[-1] for line in text.splitlines()
                     if any(marker in line for marker in markers)]
           now = datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(timespec="seconds")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
               summary.write("## Daily arXiv result\n\n")
-              summary.write("- Schedule: 08:07 Asia/Shanghai (GitHub may delay execution).\n")
+              summary.write("- Schedule: 08:00 Asia/Shanghai; retries 09:37 and 16:37.\n")
               summary.write(f"- Finished: {now}\n- Pipeline status: {os.environ['PIPELINE_STATUS']}\n")
               for line in result:
                   summary.write(f"- {line}\n")

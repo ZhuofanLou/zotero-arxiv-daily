@@ -148,7 +148,7 @@ def test_fetch_zotero_corpus_paper_with_zero_collections(config, monkeypatch):
 # ---------------------------------------------------------------------------
 
 
-def test_run_end_to_end(config, monkeypatch):
+def test_run_end_to_end(config, monkeypatch, tmp_path):
     """Full pipeline: Zotero fetch -> filter -> retrieve -> rerank -> TLDR -> email."""
     import smtplib
 
@@ -167,6 +167,9 @@ def test_run_end_to_end(config, monkeypatch):
         config.executor.source = ["arxiv"]
         config.executor.reranker = "api"
         config.executor.send_empty = False
+        config.executor.max_paper_num = 1
+    receipt = tmp_path / "delivery.txt"
+    monkeypatch.setenv("DAILY_RECEIPT", str(receipt))
 
     # 1. Stub pyzotero
     stub_zot = make_stub_zotero_client()
@@ -201,12 +204,38 @@ def test_run_end_to_end(config, monkeypatch):
 
     # 6. Run
     executor = Executor(config)
+    enriched = []
+    monkeypatch.setattr(executor.retrievers["arxiv"], "enrich", enriched.append)
     executor.run()
 
     # Assertions
+    assert len(enriched) == 1
+    assert enriched[0].score == max(p.score for p in retrieved)
+    assert receipt.read_text() == "SMTP accepted\n"
     assert len(sent) == 1, "Email should have been sent"
     _, _, email_body = sent[0]
     assert "text/html" in email_body
+
+
+def test_smtp_rejection_does_not_create_receipt(config, monkeypatch, tmp_path):
+    import smtplib
+    from tests.canned_responses import make_sample_corpus, make_stub_smtp
+
+    config.executor.send_empty = True
+    path = tmp_path / "delivery.txt"
+    monkeypatch.setenv("DAILY_RECEIPT", str(path))
+    executor = Executor(config)
+    monkeypatch.setattr(executor, "fetch_zotero_corpus", make_sample_corpus)
+    monkeypatch.setattr(executor.retrievers["arxiv"], "retrieve_papers", lambda: [])
+
+    class Reject(make_stub_smtp([])):
+        def sendmail(self, *_):
+            raise smtplib.SMTPDataError(550, b"Rejected")
+
+    monkeypatch.setattr(smtplib, "SMTP", Reject)
+    with pytest.raises(smtplib.SMTPDataError):
+        executor.run()
+    assert not path.exists()
 
 
 def test_run_no_papers_send_empty_false(config, monkeypatch):

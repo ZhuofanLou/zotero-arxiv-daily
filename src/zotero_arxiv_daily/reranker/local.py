@@ -20,6 +20,8 @@ class LocalReranker(BaseReranker):
             warnings.filterwarnings("ignore", category=FutureWarning)
 
         encoder = SentenceTransformer(self.config.reranker.local.model, trust_remote_code=True)
+        # Bound the CPU cost of pathological abstracts and batch padding.
+        encoder.max_seq_length = min(encoder.max_seq_length, 512)
         if self.config.reranker.local.encode_kwargs:
             encode_kwargs = self.config.reranker.local.encode_kwargs
         else:

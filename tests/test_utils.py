@@ -121,6 +121,20 @@ class TestGlobMatch:
 # ---------------------------------------------------------------------------
 
 
+def test_implicit_tls_disconnect_after_acceptance(config, monkeypatch):
+    sent = []
+    config.email.smtp_port = 465
+
+    class DisconnectOnQuit(make_stub_smtp(sent)):
+        def quit(self):
+            raise smtplib.SMTPServerDisconnected("Already accepted")
+
+    monkeypatch.setattr(smtplib, "SMTP_SSL", DisconnectOnQuit)
+    monkeypatch.setattr(smtplib, "SMTP", lambda *a, **kw: pytest.fail("Expected implicit TLS"))
+    send_email(config, "<html>hello</html>")
+    assert len(sent) == 1
+
+
 def test_send_email_starttls_success(config, monkeypatch):
     sent = []
     monkeypatch.setattr(smtplib, "SMTP", make_stub_smtp(sent))

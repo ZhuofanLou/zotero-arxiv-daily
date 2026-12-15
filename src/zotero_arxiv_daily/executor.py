@@ -4,7 +4,9 @@ from omegaconf import DictConfig, ListConfig
 from .utils import glob_match
 from .retriever import get_retriever_cls
 from .protocol import CorpusPaper
-import random
+from concurrent.futures import ThreadPoolExecutor
+import os
+from pathlib import Path
 from datetime import datetime
 from .reranker import get_reranker_cls
 from .construct_email import render_email
@@ -38,7 +40,10 @@ class Executor:
             source: get_retriever_cls(source)(config) for source in config.executor.source
         }
         self.reranker = get_reranker_cls(config.executor.reranker)(config)
-        self.openai_client = OpenAI(api_key=config.llm.api.key, base_url=config.llm.api.base_url)
+        self.openai_client = OpenAI(
+            api_key=config.llm.api.key, base_url=config.llm.api.base_url,
+            timeout=100, max_retries=0,
+        )
     def fetch_zotero_corpus(self) -> list[CorpusPaper]:
         logger.info("Fetching zotero corpus")
         zot = zotero.Zotero(self.config.zotero.user_id, 'user', self.config.zotero.api_key)
@@ -84,18 +89,19 @@ class Executor:
                 )
             ]
         if self.include_path_patterns or self.ignore_path_patterns:
-            samples = random.sample(corpus, min(5, len(corpus)))
-            samples = '\n'.join([c.title + ' - ' + '\n'.join(c.paths) for c in samples])
-            logger.info(f"Selected {len(corpus)} zotero papers:\n{samples}\n...")
+            logger.info(f"Selected {len(corpus)} zotero papers")
         return corpus
+
+    def _summarize(self, paper):
+        paper.generate_tldr(self.openai_client, self.config.llm)
+        paper.generate_affiliations(self.openai_client, self.config.llm)
 
     
     def run(self):
         corpus = self.fetch_zotero_corpus()
         corpus = self.filter_corpus(corpus)
         if len(corpus) == 0:
-            logger.error(f"No zotero papers found. Please check your zotero settings:\n{self.config.zotero}")
-            return
+            raise RuntimeError("No Zotero papers matched the configured collections.")
         all_papers = []
         for source, retriever in self.retrievers.items():
             logger.info(f"Retrieving {source} papers...")
@@ -111,14 +117,20 @@ class Executor:
             logger.info("Reranking papers...")
             reranked_papers = self.reranker.rerank(all_papers, corpus)
             reranked_papers = reranked_papers[:self.config.executor.max_paper_num]
+            logger.info(f"Shortlisted {len(reranked_papers)} papers")
+            for p in tqdm(reranked_papers, desc="Enriching shortlist"):
+                self.retrievers[p.source].enrich(p)
             logger.info("Generating TLDR and affiliations...")
-            for p in tqdm(reranked_papers):
-                p.generate_tldr(self.openai_client, self.config.llm)
-                p.generate_affiliations(self.openai_client, self.config.llm)
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                list(tqdm(pool.map(self._summarize, reranked_papers), total=len(reranked_papers)))
+            generated = sum(bool(p.tldr and p.tldr != p.abstract) for p in reranked_papers)
+            logger.info(f"Generated {generated}/{len(reranked_papers)} summaries")
         elif not self.config.executor.send_empty:
             logger.info("No new papers found. No email will be sent.")
             return
         logger.info("Sending email...")
         email_content = render_email(reranked_papers)
         send_email(self.config, email_content)
+        if receipt := os.environ.get("DAILY_RECEIPT"):
+            Path(receipt).write_text("SMTP accepted\n", encoding="utf-8")
         logger.info("Email sent successfully")

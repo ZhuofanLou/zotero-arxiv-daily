@@ -9,8 +9,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
         with:
-          repository: ${{ vars.REPOSITORY || github.repository }}
-          ref: ${{ vars.REF || github.ref_name }}
+          persist-credentials: false
 
       - name: Setup uv
         uses: astral-sh/setup-uv@v7.1.4
