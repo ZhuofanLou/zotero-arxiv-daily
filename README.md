@@ -167,7 +167,15 @@ That's all! Now you can test the workflow by manually triggering it:
 
 Then check the log and the receiver email after it finishes.
 
-By default, the main workflow runs on 22:00 UTC everyday. You can change this time by editting the workflow config `.github/workflows/main.yml`.
+The daily workflow runs at 08:00 Beijing time, with retries at 09:37 and 16:37. Set the schedule in `.github/workflows/main.yml`.
+
+### Daily paper JSON
+
+After SMTP accepts the digest, the workflow saves the final shortlist in email order at [`paper-archive/papers/YYYY-MM-DD.json`](https://github.com/ZhuofanLou/zotero-arxiv-daily/tree/paper-archive/papers). The date uses the same UTC day as the delivery receipt, starting at 08:00 in Beijing. An accepted empty digest has `count: 0` and `papers: []`. A missing file means the archive is incomplete.
+
+Each file contains `schema_version` (currently 1), `date`, `count` and `papers`. Each paper includes `arxiv_id` (without the version suffix, or null), `source`, `title`, `authors`, `url`, `pdf_url`, `abstract` and `tldr`. The selection is public in a public repository. The JSON excludes mail settings, Zotero collections, scores and full text.
+
+Retries reuse the accepted delivery artifact and leave existing files unchanged. To restore a missing file within seven days, run **Send emails daily** on `main` with `archive_date` set to the delivery date. This mode never sends email and requires the original artifact with its JSON. For a new installation, create the `paper-archive` branch before the first run.
 
 ### Local Running
 Supported by [uv](https://github.com/astral-sh/uv), this workflow can easily run on your local device if uv is installed:

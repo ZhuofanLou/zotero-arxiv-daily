@@ -1,5 +1,6 @@
 """Tests for zotero_arxiv_daily.executor: normalize_path_patterns, filter_corpus, fetch_zotero_corpus, E2E."""
 
+import json
 from datetime import datetime
 
 import pytest
@@ -148,14 +149,32 @@ def test_fetch_zotero_corpus_paper_with_zero_collections(config, monkeypatch):
 # ---------------------------------------------------------------------------
 
 
-def test_run_end_to_end(config, monkeypatch, tmp_path):
+@pytest.fixture
+def delivery_files(monkeypatch, tmp_path):
+    receipt = tmp_path / "delivery.txt"
+    manifest = tmp_path / "papers.json"
+    monkeypatch.setenv("DAILY_RECEIPT", str(receipt))
+    monkeypatch.setenv("DAILY_MANIFEST", str(manifest))
+    monkeypatch.setenv("DAILY_DATE", "2026-12-29")
+    return receipt, manifest
+
+
+@pytest.mark.parametrize(
+    "url,pdf_url,arxiv_id",
+    [
+        ("https://arxiv.org/abs/2612.12345v2", "https://arxiv.org/pdf/2612.12345v2", "2612.12345"),
+        ("https://example.org/preprint", None, None),
+    ],
+)
+def test_run_end_to_end(config, monkeypatch, delivery_files, url, pdf_url, arxiv_id):
     """Full pipeline: Zotero fetch -> filter -> retrieve -> rerank -> TLDR -> email."""
     import smtplib
+    from email import message_from_string, policy
+    from types import SimpleNamespace
 
     from omegaconf import open_dict
 
     from tests.canned_responses import (
-        make_sample_corpus,
         make_sample_paper,
         make_stub_openai_client,
         make_stub_smtp,
@@ -168,8 +187,8 @@ def test_run_end_to_end(config, monkeypatch, tmp_path):
         config.executor.reranker = "api"
         config.executor.send_empty = False
         config.executor.max_paper_num = 1
-    receipt = tmp_path / "delivery.txt"
-    monkeypatch.setenv("DAILY_RECEIPT", str(receipt))
+        config.email.sender_password = "fake-smtp-password"
+    receipt, manifest = delivery_files
 
     # 1. Stub pyzotero
     stub_zot = make_stub_zotero_client()
@@ -177,11 +196,30 @@ def test_run_end_to_end(config, monkeypatch, tmp_path):
 
     # 2. Stub OpenAI (for reranker + TLDR/affiliations)
     stub_client = make_stub_openai_client()
+    # Rank the second candidate first so slicing the retrieval list would fail.
+    embed = stub_client.embeddings.create
+
+    def embeddings(**kwargs):
+        response = embed(**kwargs)
+        if kwargs["input"][0] == "Unrelated abstract":
+            response.data[0].embedding = [-0.1, -0.2, -0.3]
+        return response
+
+    monkeypatch.setattr(stub_client.embeddings, "create", embeddings)
+    # Exercise the stubbed LLM without downloading a tokenizer vocabulary.
+    tokenizer = SimpleNamespace(encode=list, decode="".join)
+    monkeypatch.setattr("zotero_arxiv_daily.protocol.tiktoken.encoding_for_model", lambda _: tokenizer)
     monkeypatch.setattr("zotero_arxiv_daily.executor.OpenAI", lambda **kw: stub_client)
     monkeypatch.setattr("zotero_arxiv_daily.reranker.api.OpenAI", lambda **kw: stub_client)
     retrieved = [
-        make_sample_paper(title="E2E Paper 1", score=None),
-        make_sample_paper(title="E2E Paper 2", score=None),
+        make_sample_paper(title="E2E Paper 1", abstract="Unrelated abstract"),
+        make_sample_paper(
+            title="E2E Paper 2",
+            url=url,
+            pdf_url=pdf_url,
+            abstract="视频生成摘要",
+            full_text="Private full text excluded from the daily manifest",
+        ),
     ]
 
     # Import to register the arxiv retriever
@@ -197,7 +235,14 @@ def test_run_end_to_end(config, monkeypatch, tmp_path):
 
     # 4. Stub SMTP
     sent = []
-    monkeypatch.setattr(smtplib, "SMTP", make_stub_smtp(sent))
+
+    class Accept(make_stub_smtp(sent)):
+        def sendmail(self, *args):
+            assert not receipt.exists()
+            assert not manifest.exists()
+            super().sendmail(*args)
+
+    monkeypatch.setattr(smtplib, "SMTP", Accept)
 
     # 5. Stub sleep (reranker/retriever)
     monkeypatch.setattr("zotero_arxiv_daily.retriever.base.sleep", lambda _: None)
@@ -215,30 +260,56 @@ def test_run_end_to_end(config, monkeypatch, tmp_path):
     assert len(sent) == 1, "Email should have been sent"
     _, _, email_body = sent[0]
     assert "text/html" in email_body
+    html = message_from_string(email_body, policy=policy.default).get_content()
+    assert "E2E Paper 2" in html and "E2E Paper 1" not in html
+    # Compare the entire payload to forbid extra fields such as score or full text.
+    raw = manifest.read_text(encoding="utf-8")
+    assert json.loads(raw) == {
+        "schema_version": 1,
+        "date": "2026-12-29",
+        "count": 1,
+        "papers": [{
+            "arxiv_id": arxiv_id,
+            "source": "arxiv",
+            "title": "E2E Paper 2",
+            "authors": ["Author A", "Author B", "Author C"],
+            "url": url,
+            "pdf_url": pdf_url,
+            "abstract": "视频生成摘要",
+            "tldr": enriched[0].tldr,
+        }],
+    }
+    assert enriched[0].tldr and enriched[0].tldr != enriched[0].abstract
+    for private_value in (
+        enriched[0].full_text, config.email.sender, config.email.receiver,
+        config.email.sender_password, config.zotero.api_key, config.llm.api.key, config.reranker.api.key,
+    ):
+        assert private_value not in raw
 
 
-def test_smtp_rejection_does_not_create_receipt(config, monkeypatch, tmp_path):
+def test_smtp_rejection_does_not_create_receipt(config, monkeypatch, delivery_files):
     import smtplib
     from tests.canned_responses import make_sample_corpus, make_stub_smtp
 
     config.executor.send_empty = True
-    path = tmp_path / "delivery.txt"
-    monkeypatch.setenv("DAILY_RECEIPT", str(path))
+    receipt, manifest = delivery_files
     executor = Executor(config)
     monkeypatch.setattr(executor, "fetch_zotero_corpus", make_sample_corpus)
     monkeypatch.setattr(executor.retrievers["arxiv"], "retrieve_papers", lambda: [])
 
     class Reject(make_stub_smtp([])):
         def sendmail(self, *_):
+            assert not manifest.exists()
             raise smtplib.SMTPDataError(550, b"Rejected")
 
     monkeypatch.setattr(smtplib, "SMTP", Reject)
     with pytest.raises(smtplib.SMTPDataError):
         executor.run()
-    assert not path.exists()
+    assert not receipt.exists()
+    assert not manifest.exists()
 
 
-def test_run_no_papers_send_empty_false(config, monkeypatch):
+def test_run_no_papers_send_empty_false(config, monkeypatch, delivery_files):
     """When no papers are found and send_empty=false, no email is sent."""
     import smtplib
 
@@ -272,9 +343,12 @@ def test_run_no_papers_send_empty_false(config, monkeypatch):
     executor.run()
 
     assert len(sent) == 0, "No email should be sent when no papers and send_empty=false"
+    receipt, manifest = delivery_files
+    assert not receipt.exists()
+    assert not manifest.exists()
 
 
-def test_run_no_papers_send_empty_true(config, monkeypatch):
+def test_run_no_papers_send_empty_true(config, monkeypatch, delivery_files):
     """When no papers are found and send_empty=true, empty email is sent."""
     import smtplib
 
@@ -310,3 +384,11 @@ def test_run_no_papers_send_empty_true(config, monkeypatch):
     assert len(sent) == 1, "Email should be sent even with no papers when send_empty=true"
     _, _, body = sent[0]
     assert "text/html" in body
+    receipt, manifest = delivery_files
+    assert receipt.read_text() == "SMTP accepted\n"
+    assert json.loads(manifest.read_text(encoding="utf-8")) == {
+        "schema_version": 1,
+        "date": "2026-12-29",
+        "count": 0,
+        "papers": [],
+    }

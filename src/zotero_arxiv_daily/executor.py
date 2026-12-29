@@ -10,6 +10,7 @@ from pathlib import Path
 from datetime import datetime
 from .reranker import get_reranker_cls
 from .construct_email import render_email
+from .manifest import write_manifest
 from .utils import send_email
 from openai import OpenAI
 from tqdm import tqdm
@@ -134,3 +135,5 @@ class Executor:
         if receipt := os.environ.get("DAILY_RECEIPT"):
             Path(receipt).write_text("SMTP accepted\n", encoding="utf-8")
         logger.info("Email sent successfully")
+        if manifest := os.environ.get("DAILY_MANIFEST"):
+            write_manifest(Path(manifest), os.environ["DAILY_DATE"], reranked_papers)
