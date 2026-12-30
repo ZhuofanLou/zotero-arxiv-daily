@@ -1,0 +1,547 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-30",
+  "count": 30,
+  "papers": [
+    {
+      "arxiv_id": "2612.41578",
+      "source": "arxiv",
+      "title": "DrivENVS: Generative Novel View Synthesis from Monocular Driving Videos",
+      "authors": [
+        "Phuc D. A. Nguyen",
+        "Samin Khan",
+        "Ming C. Lin",
+        "Sudipta N. Sinha"
+      ],
+      "url": "https://arxiv.org/abs/2612.41578",
+      "pdf_url": "https://arxiv.org/pdf/2612.41578v1",
+      "abstract": "Generative novel view synthesis (NVS) methods for dynamic scenes typically reconstruct a full 4D representation of the scene and then generate refined video outputs using a video diffusion model (VDM), conditioned on the rendered views of the 4D structure. However, conventional VDMs require extensive training, exhibit significant memory inefficiency, and remain constrained to generating short video sequences. We present DrivENVS, an efficient alternative to VDM-based enhancement that employs a few-step image-diffusion model to sequentially refine coarse rendered views into a realistic and temporally coherent video. A key architectural novelty is an efficient conditioning mechanism that involves leveraging several reference frames selected from the source video using a reconstruction-aware strategy. Incorporating relative camera pose and capture time-step information for reference frames also provides useful spatio-temporal context. Across nuScenes, Waymo, and Argoverse 2, DrivENVS outperforms baseline methods on video quality metrics in challenging NVS settings, while also providing memory-efficient inference and enabling the generation of extended video sequences.",
+      "tldr": "Generative novel view synthesis (NVS) methods for dynamic scenes typically reconstruct a full 4D representation of the scene and then generate refined video outputs using a video diffusion model (VDM), conditioned on the rendered views of the 4D structure. However, conventional VDMs require extensive training, exhibit significant memory inefficiency, and remain constrained to generating short video sequences. We present DrivENVS, an efficient alternative to VDM-based enhancement that employs a few-step image-diffusion model to sequentially refine coarse rendered views into a realistic and temporally coherent video. A key architectural novelty is an efficient conditioning mechanism that involves leveraging several reference frames selected from the source video using a reconstruction-aware strategy. Incorporating relative camera pose and capture time-step information for reference frames also provides useful spatio-temporal context. Across nuScenes, Waymo, and Argoverse 2, DrivENVS outperforms baseline methods on video quality metrics in challenging NVS settings, while also providing memory-efficient inference and enabling the generation of extended video sequences."
+    },
+    {
+      "arxiv_id": "2612.42892",
+      "source": "arxiv",
+      "title": "HOIDirector: Unified Co-Generation of Motion and Videos for Hand-Object Interaction",
+      "authors": [
+        "David Romero",
+        "Alexander Pondaven",
+        "Viacheslav Iablochnikov",
+        "Fabio Pizzati",
+        "Ivan Laptev"
+      ],
+      "url": "https://arxiv.org/abs/2612.42892",
+      "pdf_url": "https://arxiv.org/pdf/2612.42892v1",
+      "abstract": "Video diffusion models synthesize complex and visually-compelling dynamical scenes, but extending their capabilities beyond pixels requires generating explicit motion that faithfully matches the video. Such co-generation could power animation engines and provide structured demonstrations for embodied AI. In particular, generation of dexterous manipulations could resolve the data scarcity problem in Human-Object Interaction (HOI), yet the alignment between generated actions and their visual appearance remains challenging. To this end, we introduce HOIDirector, a framework that learns a joint representation of videos, 3D hand motion, and 2D trajectories of manipulated objects within a pretrained video diffusion transformer. These complementary modalities describe the visual context, hand articulation, and visible effects of an interaction. To learn their correspondences, we introduce a dedicated cross-modal attention head that associates hand and object tokens with their corresponding video regions. We further introduce conditional RoPE biasing, and augment action tokens with positional encodings of corresponding video patches. Together, these mechanisms encourage cross-modal alignment during joint and conditional generation. Experiments show that HOIDirector reliably generates all three modalities, outperforms evaluated baselines in both conditional and joint generation, and achieves the best alignment between videos and 3D hand motion. Code and models will be open-sourced.",
+      "tldr": "Video diffusion models synthesize complex and visually-compelling dynamical scenes, but extending their capabilities beyond pixels requires generating explicit motion that faithfully matches the video. Such co-generation could power animation engines and provide structured demonstrations for embodied AI. In particular, generation of dexterous manipulations could resolve the data scarcity problem in Human-Object Interaction (HOI), yet the alignment between generated actions and their visual appearance remains challenging. To this end, we introduce HOIDirector, a framework that learns a joint representation of videos, 3D hand motion, and 2D trajectories of manipulated objects within a pretrained video diffusion transformer. These complementary modalities describe the visual context, hand articulation, and visible effects of an interaction. To learn their correspondences, we introduce a dedicated cross-modal attention head that associates hand and object tokens with their corresponding video regions. We further introduce conditional RoPE biasing, and augment action tokens with positional encodings of corresponding video patches. Together, these mechanisms encourage cross-modal alignment during joint and conditional generation. Experiments show that HOIDirector reliably generates all three modalities, outperforms evaluated baselines in both conditional and joint generation, and achieves the best alignment between videos and 3D hand motion. Code and models will be open-sourced."
+    },
+    {
+      "arxiv_id": "2612.44688",
+      "source": "arxiv",
+      "title": "Bringing Imagination to Life in Generative Augmented Reality",
+      "authors": [
+        "Wuyang Li",
+        "An Cheng",
+        "Zhongjian Wang",
+        "Wenyue Li",
+        "Kang Zhang",
+        "Jingjuan Zhao",
+        "Jialin Yang",
+        "Xiaojian Zhang",
+        "Jinjie Gu",
+        "Jingting Ding"
+      ],
+      "url": "https://arxiv.org/abs/2612.44688",
+      "pdf_url": "https://arxiv.org/pdf/2612.44688v1",
+      "abstract": "How can we bring users' imagination to life? We study generative augmented reality (GenAR), which transforms live camera streams into augmented videos through natural-language instructions. Our goal is to make imagined content look, move, and persist as a natural part of the observed world. This requires overcoming two key challenges: (1) limited long-term stability under changing viewpoints and scenes, and (2) limited dynamic realism of generated content. To tackle these issues, we present Glimmer, an end-to-end framework built around three complementary designs. First, we propose Sync Flow, a stepwise regularizer that aligns generation and extension velocity fields at matched noisy states, encouraging stable generation dynamics to carry over into video extension. Second, we propose Ref Shuffle, which spatially shuffles blocks of reference latents, encouraging the model to retain visual identity while adapting to evolving scene changes. Third, our data engine uses vision-language models (VLMs) and offline video models to synthesize aligned editing pairs with lifelike subject motion. Glimmer surpasses the best compared SOTA method by 31.15 points in blinded human evaluation (out of 100) and 1.42 points on VEFX-Reward-32B (out of 12). A live prototype demonstrates practical feasibility.",
+      "tldr": "本文提出生成式增强现实框架 Glimmer，通过对齐视频生成与续接的速度场、打乱参考潜变量的空间布局及合成具有自然运动的配对训练数据，让自然语言驱动的虚拟内容在实时摄像头画面中保持长期一致性与生动动态，盲测人工评分较最强对比方法提升31.15分（满分100分）。"
+    },
+    {
+      "arxiv_id": "2612.41851",
+      "source": "arxiv",
+      "title": "SpecAhead: Lookahead Scheduling and Speculative Decoding for Fast Autoregressive Video Diffusion",
+      "authors": [
+        "Ruiqiang Zhang",
+        "Zhenxin Zhu",
+        "Zhijian Huang",
+        "Xiuyuan Ma",
+        "Bing Wang",
+        "Guang Chen",
+        "Hangjun Ye",
+        "Zehua Ma",
+        "Weiming Zhang"
+      ],
+      "url": "https://arxiv.org/abs/2612.41851",
+      "pdf_url": "https://arxiv.org/pdf/2612.41851v1",
+      "abstract": "Autoregressive video diffusion models, the basis of interactive world models and streaming generation, generate a video frame by frame with a KV cache; even a four-step large model runs four denoising passes and a commit pass per frame. We present SpecAhead, in which a small Drafter drafts upcoming frames while a frozen large Target writes all the memory. After an anchor frame's first denoising step, Lookahead Scheduling predicts the drafting error of the next frames from the current anchor's difficulty estimate and a position prior and chooses how many to draft under a budget $\\lambda$. Lockstep Speculative Decoding denoises the drafts at the anchor's noise level from the Target's in-flight features and clean estimate, has the Target commit every drafted frame, and trains the Drafter by lockstep trajectory distillation. With a 14B few-step Target and a 1.3B Drafter, SpecAhead speeds up the generation loop by a measured $1.73\\times$ when 51\\% of the latent frames are drafted, is orthogonal to step distillation, and spans Target-only generation to the densest route with one $\\lambda$. On a VBench subset, SpecAhead maintains broadly comparable performance to Target-only generation across evaluated dimensions, with aesthetic, imaging, and consistency-related scores within 0.88 points.",
+      "tldr": "Autoregressive video diffusion models, the basis of interactive world models and streaming generation, generate a video frame by frame with a KV cache; even a four-step large model runs four denoising passes and a commit pass per frame. We present SpecAhead, in which a small Drafter drafts upcoming frames while a frozen large Target writes all the memory. After an anchor frame's first denoising step, Lookahead Scheduling predicts the drafting error of the next frames from the current anchor's difficulty estimate and a position prior and chooses how many to draft under a budget $\\lambda$. Lockstep Speculative Decoding denoises the drafts at the anchor's noise level from the Target's in-flight features and clean estimate, has the Target commit every drafted frame, and trains the Drafter by lockstep trajectory distillation. With a 14B few-step Target and a 1.3B Drafter, SpecAhead speeds up the generation loop by a measured $1.73\\times$ when 51\\% of the latent frames are drafted, is orthogonal to step distillation, and spans Target-only generation to the densest route with one $\\lambda$. On a VBench subset, SpecAhead maintains broadly comparable performance to Target-only generation across evaluated dimensions, with aesthetic, imaging, and consistency-related scores within 0.88 points."
+    },
+    {
+      "arxiv_id": "2612.44723",
+      "source": "arxiv",
+      "title": "WanDrive: Factorized Conditioning for Multi-View Driving Video Generation",
+      "authors": [
+        "Zihang Li",
+        "Qian Ye",
+        "Zhen Wang",
+        "Rongshen Hu",
+        "Xiaoqiang Li"
+      ],
+      "url": "https://arxiv.org/abs/2612.44723",
+      "pdf_url": "https://arxiv.org/pdf/2612.44723v1",
+      "abstract": "Controllable multi-view driving video generation requires integrating textual semantics, camera geometry, object motion, and road topology, which differ in how they are represented and where they guide generation. Existing methods often process these heterogeneous conditions through shared cross-attention or a unified ControlNet, which may cause cross-condition interference and expensive model adaptation. To alleviate this limitation, we propose WanDrive, a factorized conditioning framework that matches each condition to its representation, interaction mechanism, and injection scope. Text and camera tokens are accessible to every transformer block, while a lightweight controller injects structured controls only once at an intermediate block. Specifically, image-aligned layouts modulate video features through a dense residual branch, object tracks guide video features through attention local to each frame and view, and HD maps are retrieved from a visibility-filtered ego-centric BEV memory. This design limits disruption to the pretrained video prior while improving visual quality and control fidelity. Under the same backbone, initial frame, conditioning inputs, and training protocol, WanDrive achieves a multi-view FVD of 12.3 and outperforms shared cross-attention and unified ControlNet baselines. Compared with the latter, it uses 98.4% fewer additional parameters and 27.6% less peak training memory.",
+      "tldr": "Controllable multi-view driving video generation requires integrating textual semantics, camera geometry, object motion, and road topology, which differ in how they are represented and where they guide generation. Existing methods often process these heterogeneous conditions through shared cross-attention or a unified ControlNet, which may cause cross-condition interference and expensive model adaptation. To alleviate this limitation, we propose WanDrive, a factorized conditioning framework that matches each condition to its representation, interaction mechanism, and injection scope. Text and camera tokens are accessible to every transformer block, while a lightweight controller injects structured controls only once at an intermediate block. Specifically, image-aligned layouts modulate video features through a dense residual branch, object tracks guide video features through attention local to each frame and view, and HD maps are retrieved from a visibility-filtered ego-centric BEV memory. This design limits disruption to the pretrained video prior while improving visual quality and control fidelity. Under the same backbone, initial frame, conditioning inputs, and training protocol, WanDrive achieves a multi-view FVD of 12.3 and outperforms shared cross-attention and unified ControlNet baselines. Compared with the latter, it uses 98.4% fewer additional parameters and 27.6% less peak training memory."
+    },
+    {
+      "arxiv_id": "2612.42000",
+      "source": "arxiv",
+      "title": "ProxyAnything: Scalable Video-to-Proxy Synthesis for Code World Models",
+      "authors": [
+        "Puyi Wang",
+        "Jihai Zhang",
+        "Guanjie Chen",
+        "Dongbin Zhang",
+        "Chaoda Zheng",
+        "Minqi Wang",
+        "Kangjie Chen",
+        "Xiangyu Li",
+        "Yu Zhang",
+        "Boyang Wang",
+        "Qi Dou",
+        "Yu Cheng"
+      ],
+      "url": "https://arxiv.org/abs/2612.42000",
+      "pdf_url": "https://arxiv.org/pdf/2612.42000v1",
+      "abstract": "Code World Models use executable 3D programs to control video generation, but training their neural renderers requires large collections of videos paired with simplified renderings of the same scenes. For real footage, obtaining these proxies through 3D reconstruction is costly and error-prone. We show that a renderer can learn from proxies inferred directly from real footage and then follow proxies rendered by code, as both encode scene layout, object motion, and camera trajectories in a sequence of flat-shaded, low-poly views. We introduce ProxyAnything, a Video-to-Proxy model that learns proxy appearance from paired images. To obtain video supervision, we guide a frozen video generator with proxy keyframes and depth, then track motion in the source footage to filter out abrupt jumps and gradual drift. Trained jointly on the retained clips and image pairs, ProxyAnything ranks first overall on both real footage and gameplay benchmarks. We use this approach to build ProxyAnything-200K, a collection of 208,067 video-proxy pairs spanning 298.2 hours. With a renderer trained on these pairs, our system achieves 45.3% lower relative depth error than ProxyVerse on Core150. Without fine-tuning, the renderer achieves 99.2% accuracy on camera direction and 87.8% on semantic edits across 50 unseen Three.js scenes.",
+      "tldr": "Code World Models use executable 3D programs to control video generation, but training their neural renderers requires large collections of videos paired with simplified renderings of the same scenes. For real footage, obtaining these proxies through 3D reconstruction is costly and error-prone. We show that a renderer can learn from proxies inferred directly from real footage and then follow proxies rendered by code, as both encode scene layout, object motion, and camera trajectories in a sequence of flat-shaded, low-poly views. We introduce ProxyAnything, a Video-to-Proxy model that learns proxy appearance from paired images. To obtain video supervision, we guide a frozen video generator with proxy keyframes and depth, then track motion in the source footage to filter out abrupt jumps and gradual drift. Trained jointly on the retained clips and image pairs, ProxyAnything ranks first overall on both real footage and gameplay benchmarks. We use this approach to build ProxyAnything-200K, a collection of 208,067 video-proxy pairs spanning 298.2 hours. With a renderer trained on these pairs, our system achieves 45.3% lower relative depth error than ProxyVerse on Core150. Without fine-tuning, the renderer achieves 99.2% accuracy on camera direction and 87.8% on semantic edits across 50 unseen Three.js scenes."
+    },
+    {
+      "arxiv_id": "2612.45391",
+      "source": "arxiv",
+      "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+      "authors": [
+        "Merrick Lei",
+        "Yujia Zhang",
+        "Longbin Ji",
+        "Kaifei Wang",
+        "Xiaodi Li",
+        "Le Wang",
+        "Quande Liu",
+        "Xi Chen"
+      ],
+      "url": "https://arxiv.org/abs/2612.45391",
+      "pdf_url": "https://arxiv.org/pdf/2612.45391v1",
+      "abstract": "Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may deviate from the interaction timing specified in code while faithfully reproducing the proxy video's crude appearance. This makes it difficult to handcraft a general strategy for deciding what code should explicitly control, to what extent, and how to convey these constraints to the video model. Thus, we propose Reelvolve, a framework for recursively self-evolving code-video agents. Reelvolve extends the role of code from expressing creative intent for individual scenes to supporting controlled experiments on video generation and encoding evolvable production strategies shared across tasks. This allows the division of control between code and the video model to evolve with experience. Within a hierarchical program evolution space, the agent uses evidence from its own experiments to choose the granularity of its revisions. It can refine behavioral instructions, develop reusable tools, or restructure workflows to jointly improve scene construction and video conditioning. Through dual inheritance of programs and knowledge, Reelvolve preserves both validated production capabilities and insights gained during exploration. We further introduce CVRSI-Bench to evaluate recursive self-improvement in code-video agents. Experiments show that Reelvolve improves both spatiotemporal control and video quality through evolution. Its overall score exceeds that of the initial agent by 7.1% with MiniMax H3 and 6.0% with Seedance 2.5. Project page: https://reelvolve.github.io/",
+      "tldr": "Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may deviate from the interaction timing specified in code while faithfully reproducing the proxy video's crude appearance. This makes it difficult to handcraft a general strategy for deciding what code should explicitly control, to what extent, and how to convey these constraints to the video model. Thus, we propose Reelvolve, a framework for recursively self-evolving code-video agents. Reelvolve extends the role of code from expressing creative intent for individual scenes to supporting controlled experiments on video generation and encoding evolvable production strategies shared across tasks. This allows the division of control between code and the video model to evolve with experience. Within a hierarchical program evolution space, the agent uses evidence from its own experiments to choose the granularity of its revisions. It can refine behavioral instructions, develop reusable tools, or restructure workflows to jointly improve scene construction and video conditioning. Through dual inheritance of programs and knowledge, Reelvolve preserves both validated production capabilities and insights gained during exploration. We further introduce CVRSI-Bench to evaluate recursive self-improvement in code-video agents. Experiments show that Reelvolve improves both spatiotemporal control and video quality through evolution. Its overall score exceeds that of the initial agent by 7.1% with MiniMax H3 and 6.0% with Seedance 2.5. Project page: https://reelvolve.github.io/"
+    },
+    {
+      "arxiv_id": "2612.45392",
+      "source": "arxiv",
+      "title": "Evo4D: Agentic Evolution of Seen & Unseen 4D Worlds for Video Generation",
+      "authors": [
+        "Shangzhe Di",
+        "Zeren Jiang",
+        "Junyu Xie",
+        "Dima Damen",
+        "Andrew Zisserman",
+        "Chuhan Zhang",
+        "Tengda Han"
+      ],
+      "url": "https://arxiv.org/abs/2612.45392",
+      "pdf_url": "https://arxiv.org/pdf/2612.45392v1",
+      "abstract": "Camera-controlled video generators simulate only what a camera sees. Once objects or ongoing actions leave the view, off-screen dynamics stall, breaking consistency across time and cameras. We trace this failure to state representation: these models passively cache past observations rather than modeling an underlying world, so unseen dynamics cannot progress coherently. We present Evo4D, an agentic framework that represents the world explicitly as an executable 4D scene program in Blender. Given a first frame and a prompt, a coding agent reconstructs the visible 3D scene, extends it into unseen regions, and evolves its dynamics over time through scripted motion and physics simulation. An independent critic agent audits the constructed scene and motion programs against rubrics derived from the inputs, routing failures back for closed-loop revision. Virtual cameras then render the verified 4D scene along target trajectories into proxy videos, which an off-the-shelf video model translates into photorealistic footage with faithful camera control. Because every camera observes one shared 4D world, off-screen events progress continuously in time and synchronized views agree across space. We also introduce GloMo-Bench, a benchmark for out-of-view world evolution under global object motion in single- and multi-view settings. Beyond static object permanence, it evaluates whether off-screen dynamics evolve coherently, requiring subjects that leave the frame to reach expected destinations while vacated regions remain empty. Using only off-the-shelf models, Evo4D achieves state-of-the-art performance, substantially improving task success on STEVO-Bench and the overall score on GloMo-Bench in both settings.",
+      "tldr": "Camera-controlled video generators simulate only what a camera sees. Once objects or ongoing actions leave the view, off-screen dynamics stall, breaking consistency across time and cameras. We trace this failure to state representation: these models passively cache past observations rather than modeling an underlying world, so unseen dynamics cannot progress coherently. We present Evo4D, an agentic framework that represents the world explicitly as an executable 4D scene program in Blender. Given a first frame and a prompt, a coding agent reconstructs the visible 3D scene, extends it into unseen regions, and evolves its dynamics over time through scripted motion and physics simulation. An independent critic agent audits the constructed scene and motion programs against rubrics derived from the inputs, routing failures back for closed-loop revision. Virtual cameras then render the verified 4D scene along target trajectories into proxy videos, which an off-the-shelf video model translates into photorealistic footage with faithful camera control. Because every camera observes one shared 4D world, off-screen events progress continuously in time and synchronized views agree across space. We also introduce GloMo-Bench, a benchmark for out-of-view world evolution under global object motion in single- and multi-view settings. Beyond static object permanence, it evaluates whether off-screen dynamics evolve coherently, requiring subjects that leave the frame to reach expected destinations while vacated regions remain empty. Using only off-the-shelf models, Evo4D achieves state-of-the-art performance, substantially improving task success on STEVO-Bench and the overall score on GloMo-Bench in both settings."
+    },
+    {
+      "arxiv_id": "2612.44113",
+      "source": "arxiv",
+      "title": "1080p Video Transmission at 1 kbps",
+      "authors": [
+        "Xuelong Li",
+        "Xin Zhang",
+        "Yabo Chen",
+        "Haibin Huang",
+        "Chi Zhang"
+      ],
+      "url": "https://arxiv.org/abs/2612.44113",
+      "pdf_url": "https://arxiv.org/pdf/2612.44113v1",
+      "abstract": "Conventional video codecs exploit spatial and temporal redundancy but make limited use of generative priors at the receiver. Within the AI Flow framework, we propose action-driven generative transmission. The sender transmits sparse visual references together with actions -- compact signals that describe how the scene evolves. In our implementation, RGB keyframes establish the visual state of the scene, while a compressed sequence of monocular depth maps serves as an action proxy. At the receiver, a pretrained video generator provides a prior over appearance and motion. Conditioned on both streams, the frozen model synthesizes native 1080p video at 24 frames per second (fps), trading additional computation at the receiver for lower bandwidth requirements. We further reduce the bitrate by stabilizing background depth estimates, interpolating depth maps at the receiver, and selectively refreshing foreground regions when the background remains stable. We evaluated the system on 108 sequences spanning fixed surveillance, indoor interactions, general static scenes, and broadcast portraits. With depth sampled at 6 fps and selective RGB updates, the mean payload bitrate was 6.44 kbps. Sending only the initial RGB keyframe and sampling depth at 1.5 fps reduced the mean payload bitrate to 2.33 kbps, with perceptual distance (DISTS) increasing from 0.085 to 0.102. On eight selected sequences, the single-keyframe configuration averaged 0.90 kbps. These results highlight the potential of separating scene appearance from temporal dynamics to enable ultra-low-bitrate video transmission through generative reconstruction.",
+      "tldr": "论文提出以稀疏 RGB 关键帧传递场景外观、以压缩深度图描述场景变化，并由接收端预训练生成模型重建 1080p 视频，在部分测试序列上将平均码率降至约 0.90 kbps。"
+    },
+    {
+      "arxiv_id": "2612.43209",
+      "source": "arxiv",
+      "title": "Perceive, Remember, Respond: Towards Interactive Streaming Video Generation",
+      "authors": [
+        "Haoran Jia",
+        "Qingyu Shi",
+        "Ziye Li",
+        "Haiyi Qiu",
+        "Jinrong Zhang",
+        "Yueyi Sun",
+        "Fang Li",
+        "Kai Zou",
+        "Jinbin Bai",
+        "Xiangpeng Yang",
+        "Xingyuan Bu",
+        "Hualiang Wang",
+        "Kai Wang",
+        "Henghui Ding",
+        "Jason Li",
+        "Jianlong Wu",
+        "Yunhai Tong",
+        "Shuicheng Yan"
+      ],
+      "url": "https://arxiv.org/abs/2612.43209",
+      "pdf_url": "https://arxiv.org/pdf/2612.43209v1",
+      "abstract": "Interactive streaming video generation produces visual output incrementally within a closed loop. Users or agents can act on the output available so far, and the resulting control signals and environmental observations can influence subsequent frames. Our work examines how models and runtime systems jointly support closed-loop interaction. We trace how systems interpret asynchronous inputs for online control, generate video causally from the information available, retain and retrieve scene state beyond the local context window, and schedule computation for real-time feedback. Generation and playback schedules jointly determine when a new input can take effect. Even during smooth playback, frames already committed under an earlier control can delay the first visible response to a new one. We compare how feedback operates in live video interaction, conversational digital humans, streaming video editing, playable world models, and embodied control. This comparison links response timing to each application's needs and examines how systems preserve an edit, maintain world state across revisits, or revise a robot's plan in light of observations acquired after execution. We identify open problems in maintaining editable state and responding to feedback over extended interactions, and review datasets, benchmarks, and protocols for assessing control-to-display latency, control accuracy, and long-term consistency.",
+      "tldr": "Interactive streaming video generation produces visual output incrementally within a closed loop. Users or agents can act on the output available so far, and the resulting control signals and environmental observations can influence subsequent frames. Our work examines how models and runtime systems jointly support closed-loop interaction. We trace how systems interpret asynchronous inputs for online control, generate video causally from the information available, retain and retrieve scene state beyond the local context window, and schedule computation for real-time feedback. Generation and playback schedules jointly determine when a new input can take effect. Even during smooth playback, frames already committed under an earlier control can delay the first visible response to a new one. We compare how feedback operates in live video interaction, conversational digital humans, streaming video editing, playable world models, and embodied control. This comparison links response timing to each application's needs and examines how systems preserve an edit, maintain world state across revisits, or revise a robot's plan in light of observations acquired after execution. We identify open problems in maintaining editable state and responding to feedback over extended interactions, and review datasets, benchmarks, and protocols for assessing control-to-display latency, control accuracy, and long-term consistency."
+    },
+    {
+      "arxiv_id": "2612.43285",
+      "source": "arxiv",
+      "title": "Subject-Consistent Multi-Shot Video Generation via Condition Selection",
+      "authors": [
+        "Kaixin Shen",
+        "Ruijie Quan",
+        "Jun Xiao",
+        "Yi Yang"
+      ],
+      "url": "https://arxiv.org/abs/2612.43285",
+      "pdf_url": "https://arxiv.org/pdf/2612.43285v1",
+      "abstract": "Autoregressive video generation has shown strong potential for long-form synthesis by propagating visual context across segments, improving temporal coherence and subject consistency. Yet inherited conditioning may also make generation overly conservative, weakening its responsiveness to shot-specific prompts in multi-shot videos. This creates a fundamental trade-off between subject consistency and shot-level prompt responsiveness. To address this challenge, we propose CondiShot, a lightweight test-time condition selection framework for subject-consistent multi-shot video generation. CondiShot keeps the autoregressive video generator frozen and learns a lightweight policy to select among reference-derived and history-derived visual conditions, including the reference image embedding, the reference image latent, and historical latents from previous frames. The selector retains conditions useful for subject preservation while suppressing inherited conditions that conflict with the current prompt. To supervise policy learning, we introduce a confidence-aware multi-dimensional reward that decomposes generation quality into person presence, subject consistency, scene alignment, and action correctness, yielding distinct feedback for different failure modes. We further propose a dual-channel adaptation strategy that separates condition-selection learning from stochastic initialization management. The selection channel derives the policy-gradient signal from same-initialization mask comparisons, whereas the initialization channel uses average rewards under a shared mask set to maintain a dynamic initialization pool for final generation. Experiments demonstrate improved shot-level prompt alignment while preserving subject consistency, without fine-tuning the underlying video generator.",
+      "tldr": "Autoregressive video generation has shown strong potential for long-form synthesis by propagating visual context across segments, improving temporal coherence and subject consistency. Yet inherited conditioning may also make generation overly conservative, weakening its responsiveness to shot-specific prompts in multi-shot videos. This creates a fundamental trade-off between subject consistency and shot-level prompt responsiveness. To address this challenge, we propose CondiShot, a lightweight test-time condition selection framework for subject-consistent multi-shot video generation. CondiShot keeps the autoregressive video generator frozen and learns a lightweight policy to select among reference-derived and history-derived visual conditions, including the reference image embedding, the reference image latent, and historical latents from previous frames. The selector retains conditions useful for subject preservation while suppressing inherited conditions that conflict with the current prompt. To supervise policy learning, we introduce a confidence-aware multi-dimensional reward that decomposes generation quality into person presence, subject consistency, scene alignment, and action correctness, yielding distinct feedback for different failure modes. We further propose a dual-channel adaptation strategy that separates condition-selection learning from stochastic initialization management. The selection channel derives the policy-gradient signal from same-initialization mask comparisons, whereas the initialization channel uses average rewards under a shared mask set to maintain a dynamic initialization pool for final generation. Experiments demonstrate improved shot-level prompt alignment while preserving subject consistency, without fine-tuning the underlying video generator."
+    },
+    {
+      "arxiv_id": "2612.43692",
+      "source": "arxiv",
+      "title": "ReCollage: Self-Supervised Token Collages as Memory for Controllable Video Generation",
+      "authors": [
+        "Wenqi Ouyang",
+        "Yifan Zhou",
+        "Yuxi Wang",
+        "Yushi Lan",
+        "Zeqi Xiao",
+        "Xiaoyang Kang",
+        "Lei Yang",
+        "Shuai Yang",
+        "Xingang Pan"
+      ],
+      "url": "https://arxiv.org/abs/2612.43692",
+      "pdf_url": "https://arxiv.org/pdf/2612.43692v1",
+      "abstract": "Long video generation requires history compression that preserves informative content to maintain consistency within limited context budgets. Existing KV-cache policies remain compatible with high-performing autoregressive models by selecting informative history tokens, but often rely on hand-designed rules that overlook uneven information density or favor recent observations. Reconstruction-based compression learns adaptive memory representations, but requires additional generator training to use them, complicating integration with existing high-performing video diffusion models. To combine the strengths of both approaches, we introduce ReCollage, a self-supervised method that learns through reconstruction to select informative VAE tokens from past frames as collage memory for video generation. A context encoder compresses history via learnable queries into the collage memory, which is supplied as an inpainting condition to a video diffusion model for reconstruction. During training, content-dependent selections that retain informative VAE tokens while reducing redundancy emerge, making collage an effective history representation. The frozen selector supports two interfaces: sparse memory conditioning and an autoregressive KV-cache policy. We evaluate them on general and revisit benchmarks spanning jointly hand-and-camera-controlled generation and text-to-video generation. Under matched memory budgets, ReCollage improves the recovery of content despite intervening distractors and repetitive intervals. These experiments demonstrate ReCollage's effectiveness for long-video history compression. Please see our project page at https://vicky0522.github.io/recollage-webpage/ .",
+      "tldr": "Long video generation requires history compression that preserves informative content to maintain consistency within limited context budgets. Existing KV-cache policies remain compatible with high-performing autoregressive models by selecting informative history tokens, but often rely on hand-designed rules that overlook uneven information density or favor recent observations. Reconstruction-based compression learns adaptive memory representations, but requires additional generator training to use them, complicating integration with existing high-performing video diffusion models. To combine the strengths of both approaches, we introduce ReCollage, a self-supervised method that learns through reconstruction to select informative VAE tokens from past frames as collage memory for video generation. A context encoder compresses history via learnable queries into the collage memory, which is supplied as an inpainting condition to a video diffusion model for reconstruction. During training, content-dependent selections that retain informative VAE tokens while reducing redundancy emerge, making collage an effective history representation. The frozen selector supports two interfaces: sparse memory conditioning and an autoregressive KV-cache policy. We evaluate them on general and revisit benchmarks spanning jointly hand-and-camera-controlled generation and text-to-video generation. Under matched memory budgets, ReCollage improves the recovery of content despite intervening distractors and repetitive intervals. These experiments demonstrate ReCollage's effectiveness for long-video history compression. Please see our project page at https://vicky0522.github.io/recollage-webpage/ ."
+    },
+    {
+      "arxiv_id": "2612.42579",
+      "source": "arxiv",
+      "title": "Beyond Code or Pixels: Spatiotemporal Orchestration for Controllable Long-Form Video Generation",
+      "authors": [
+        "Yihui Qu",
+        "Liming Tan",
+        "Ye Chen",
+        "Feifei Li",
+        "Feng Gu",
+        "XiaoYi Joye Mao",
+        "Dongjin Zhang",
+        "Bingbing Ni"
+      ],
+      "url": "https://arxiv.org/abs/2612.42579",
+      "pdf_url": "https://arxiv.org/pdf/2612.42579v1",
+      "abstract": "Long-form video production is inherently iterative. As creators develop, revise and extend a video, they need to control individual scene elements precisely, maintain consistency across distant moments and preserve visual fidelity throughout successive revisions. A central challenge lies in how to represent an evolving scene to support these requirements. Video diffusion models synthesize detailed appearance and natural motion, but their outputs entangle geometry, appearance, motion and visibility, making individual elements difficult to manipulate and reuse. Programmatic representations expose these variables explicitly, yet capturing realistic appearance and complex interactions requires extensive modeling and animation. We introduce Polyphony, an agentic framework that orchestrates programmatic rendering and video synthesis through a persistent, editable scene representation. Our key insight is that a shot can be too coarse a unit for editing and too narrow a unit for continuity. Polyphony therefore combines independently editable layers within shots with a shared scene graph, timeline and event history across shots. This shared state keeps rendered and synthesized elements aligned in space and synchronized at key events. Language agents interleave generation and verification, using the same spatiotemporal constraints encoded in this shared state to guide rendering and synthesis and to detect and correct inconsistencies as the video evolves. Across diverse production scenarios, Polyphony supports targeted edits to scene layouts, motion, lighting and camera views while preserving unrelated elements. These results illustrate how a persistent scene representation can help creators maintain visual fidelity and spatiotemporal consistency as they revise videos, revisit scenes from new viewpoints and extend sequences over time.",
+      "tldr": "Long-form video production is inherently iterative. As creators develop, revise and extend a video, they need to control individual scene elements precisely, maintain consistency across distant moments and preserve visual fidelity throughout successive revisions. A central challenge lies in how to represent an evolving scene to support these requirements. Video diffusion models synthesize detailed appearance and natural motion, but their outputs entangle geometry, appearance, motion and visibility, making individual elements difficult to manipulate and reuse. Programmatic representations expose these variables explicitly, yet capturing realistic appearance and complex interactions requires extensive modeling and animation. We introduce Polyphony, an agentic framework that orchestrates programmatic rendering and video synthesis through a persistent, editable scene representation. Our key insight is that a shot can be too coarse a unit for editing and too narrow a unit for continuity. Polyphony therefore combines independently editable layers within shots with a shared scene graph, timeline and event history across shots. This shared state keeps rendered and synthesized elements aligned in space and synchronized at key events. Language agents interleave generation and verification, using the same spatiotemporal constraints encoded in this shared state to guide rendering and synthesis and to detect and correct inconsistencies as the video evolves. Across diverse production scenarios, Polyphony supports targeted edits to scene layouts, motion, lighting and camera views while preserving unrelated elements. These results illustrate how a persistent scene representation can help creators maintain visual fidelity and spatiotemporal consistency as they revise videos, revisit scenes from new viewpoints and extend sequences over time."
+    },
+    {
+      "arxiv_id": "2612.43213",
+      "source": "arxiv",
+      "title": "ReSightDrive:Learning from Privileged Futures and Sample Disagreement in World-Action Models",
+      "authors": [
+        "Yuhao Su",
+        "Boyang Jia",
+        "Wanjun Du",
+        "Jiawei Pan",
+        "Yang Li",
+        "Shunli Zhang"
+      ],
+      "url": "https://arxiv.org/abs/2612.43213",
+      "pdf_url": "https://arxiv.org/pdf/2612.43213v1",
+      "abstract": "Video-generation-based world-action models (WAMs) extend pretrained video generators to autonomous driving by jointly predicting future scenes and ego trajectories. However, inaccurate imagined futures can mislead trajectory generation, while repeated rajectory samples for the same scene vary substantially in driving quality. We propose ReSightDrive, an end-to-end driving system integrating an efficient world-action model with two new post-training methods: imagination-swap distillation (ISD) and learning from disagreement (LfD). ISD is designed to transfer planning guidance from a teacher conditioned on recorded future observations to the student. Rather than imitating human or teacher trajectories, ISD distills the teacher's planning behavior within the student's own generation process, improving planning with the student's imagined futures. To generate high-quality trajectories more consistently, we present LfD, which learns from within-scene disagreement. It uses reward contrasts to guide policy updates while preserving their relative strength across scenes. ReSightDrive achieves state-of-the-art performance among comparable WAMs on NAVSIM dataset. It scores 92.7 PDMS on navtest and 43.5 EPDMS on navhard, and incorporating SimScale data raises these scores to 93.3 and 51.9. Our model also achieves strong performance on PhysicalAI-AV and WOD-E2E, demonstrating its generality across driving datasets.",
+      "tldr": "ReSightDrive通过“想象交换蒸馏”借助真实未来指导模型在自身预测未来下规划，并通过“分歧学习”利用同场景轨迹的奖励差异提升生成稳定性，从而在多个自动驾驶数据集上取得优异表现。"
+    },
+    {
+      "arxiv_id": "2612.45348",
+      "source": "arxiv",
+      "title": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
+      "authors": [
+        "Yunqiao Yang",
+        "Yuhao Liu",
+        "Jiale Yuan",
+        "Rongjin Guo",
+        "Dong Liang",
+        "Yanghao Wang",
+        "Ka Chun Leung",
+        "Yiling Kuang",
+        "Hongrui Wang",
+        "Rui Liu",
+        "Hongsheng Li"
+      ],
+      "url": "https://arxiv.org/abs/2612.45348",
+      "pdf_url": "https://arxiv.org/pdf/2612.45348v1",
+      "abstract": "In code-to-video generation, a coding agent writes a scene program whose rendering guides video synthesis. Providing a reference animation lets us test how well a generator follows a plan, but creating that plan is itself part of the task. To evaluate the full pipeline, we introduce CodeWorld-Bench, which pairs recordings of the intended shots with editable reference programs across six task families. Each program renders a common guide for comparing generators on the same shot. Replay shows which requested actions occur and what the camera captures at sampled times. We assess the final video separately for task satisfaction and fidelity to the guide. Our evaluation covers 12 coding agent configurations and ten video generators. For the six generators that support direct generation, the pipeline with untextured agent-built guides raises the mean task score by 25.17 points out of 100, about two thirds of the gain with reference guides. Generators also reproduce errors in the plans they follow. We change one event in each of ten reference programs while keeping the request fixed. Across four generators, we detect the specified violation in 31 of 40 videos from edited guides and in none of the 40 controls.",
+      "tldr": "In code-to-video generation, a coding agent writes a scene program whose rendering guides video synthesis. Providing a reference animation lets us test how well a generator follows a plan, but creating that plan is itself part of the task. To evaluate the full pipeline, we introduce CodeWorld-Bench, which pairs recordings of the intended shots with editable reference programs across six task families. Each program renders a common guide for comparing generators on the same shot. Replay shows which requested actions occur and what the camera captures at sampled times. We assess the final video separately for task satisfaction and fidelity to the guide. Our evaluation covers 12 coding agent configurations and ten video generators. For the six generators that support direct generation, the pipeline with untextured agent-built guides raises the mean task score by 25.17 points out of 100, about two thirds of the gain with reference guides. Generators also reproduce errors in the plans they follow. We change one event in each of ten reference programs while keeping the request fixed. Across four generators, we detect the specified violation in 31 of 40 videos from edited guides and in none of the 40 controls."
+    },
+    {
+      "arxiv_id": "2612.41961",
+      "source": "arxiv",
+      "title": "Causality Lives Between Steps: What Autoregressive Video Diffusion Needs from Its Past",
+      "authors": [
+        "Zekun Zhang",
+        "Yixiang Cai",
+        "Zhenyi Deng",
+        "Tianle Liu",
+        "Tianxiang Wang",
+        "Zhengyang Huang",
+        "Yuxi Liu",
+        "Kun Yuan"
+      ],
+      "url": "https://arxiv.org/abs/2612.41961",
+      "pdf_url": "https://arxiv.org/pdf/2612.41961v1",
+      "abstract": "Autoregressive video diffusion models typically require each video chunk to be fully denoised before generating the next, limiting their efficiency in real-time applications. While overlapping consecutive chunks offers a natural solution, naive overlap can introduce visible temporal seams, or abrupt changes at chunk boundaries. In this work, we show that the causal constraints of autoregressive video diffusion are finer-grained than commonly assumed. Different denoising steps require different levels of information from the preceding chunk, allowing early steps to proceed with coarse predictions while later steps benefit from progressively refined history. These observations suggest two principles for early reads. The relevant content should have largely settled, and its representation should be legible to the model. Building on these insights, we introduce StepRelay, a training-free framework that pipelines consecutive chunks across GPUs by progressively re-encoding clean predictions. StepRelay achieves a $1.93\\times$ denoising speedup while maintaining comparable video quality.",
+      "tldr": "Autoregressive video diffusion models typically require each video chunk to be fully denoised before generating the next, limiting their efficiency in real-time applications. While overlapping consecutive chunks offers a natural solution, naive overlap can introduce visible temporal seams, or abrupt changes at chunk boundaries. In this work, we show that the causal constraints of autoregressive video diffusion are finer-grained than commonly assumed. Different denoising steps require different levels of information from the preceding chunk, allowing early steps to proceed with coarse predictions while later steps benefit from progressively refined history. These observations suggest two principles for early reads. The relevant content should have largely settled, and its representation should be legible to the model. Building on these insights, we introduce StepRelay, a training-free framework that pipelines consecutive chunks across GPUs by progressively re-encoding clean predictions. StepRelay achieves a $1.93\\times$ denoising speedup while maintaining comparable video quality."
+    },
+    {
+      "arxiv_id": "2612.44709",
+      "source": "arxiv",
+      "title": "EvoFX: Evolving Effects for Streaming Video Editing",
+      "authors": [
+        "Wenyue Li",
+        "Xiaojian Zhang",
+        "Wuyang Li",
+        "Kang Zhang",
+        "Jingjuan Zhao",
+        "An Cheng",
+        "Zhongjian Wang",
+        "Jialin Yang",
+        "Fuquan Gan",
+        "Jinjie Gu",
+        "Jingting Ding"
+      ],
+      "url": "https://arxiv.org/abs/2612.44709",
+      "pdf_url": "https://arxiv.org/pdf/2612.44709v1",
+      "abstract": "Effects such as water flooding a room or armor assembling around a moving person require video edits to depict gradual transformations and preserve established changes. We study evolving-effect streaming editing, in which a model generates outputs incrementally as the source scene changes. We introduce EvoBench, a benchmark with 419 source-target pairs across 16 effect families. It captures evolving effect trajectories, subject-environment interaction, and camera-viewpoint diversity. The paired targets show how each effect begins, develops, and persists as the viewpoint changes and nearby objects respond. Across effect families, the median edited-area transition spans 34.41% of clip duration, compared with approximately 1.15% in the public comparison data. We further present EvoFX, a streaming video-to-video (V2V) model that combines trajectory supervision with geometry-guided memory. Paired trajectories supervise effect progression, recent outputs provide context for temporal continuity, and memory preserves previously generated effect states. Retrieval uses spatial correspondence and temporal recency to recover relevant states when edited regions return to view. With memory enabled, EvoFX ranks first among six streaming V2V models on VEFX-Reward (10.02/12) and in human evaluation (51.46/60). Its widest lead among the four process criteria is on ordered progression, which measures whether intermediate stages appear in the requested order.",
+      "tldr": "Effects such as water flooding a room or armor assembling around a moving person require video edits to depict gradual transformations and preserve established changes. We study evolving-effect streaming editing, in which a model generates outputs incrementally as the source scene changes. We introduce EvoBench, a benchmark with 419 source-target pairs across 16 effect families. It captures evolving effect trajectories, subject-environment interaction, and camera-viewpoint diversity. The paired targets show how each effect begins, develops, and persists as the viewpoint changes and nearby objects respond. Across effect families, the median edited-area transition spans 34.41% of clip duration, compared with approximately 1.15% in the public comparison data. We further present EvoFX, a streaming video-to-video (V2V) model that combines trajectory supervision with geometry-guided memory. Paired trajectories supervise effect progression, recent outputs provide context for temporal continuity, and memory preserves previously generated effect states. Retrieval uses spatial correspondence and temporal recency to recover relevant states when edited regions return to view. With memory enabled, EvoFX ranks first among six streaming V2V models on VEFX-Reward (10.02/12) and in human evaluation (51.46/60). Its widest lead among the four process criteria is on ordered progression, which measures whether intermediate stages appear in the requested order."
+    },
+    {
+      "arxiv_id": "2612.41826",
+      "source": "arxiv",
+      "title": "CRAFT: Coding Agents for Visual Tracking Controller Design",
+      "authors": [
+        "Xin Chen",
+        "Qiucheng Yu",
+        "Jiao Xu",
+        "Dong Wang",
+        "Huchuan Lu",
+        "Kede Ma"
+      ],
+      "url": "https://arxiv.org/abs/2612.41826",
+      "pdf_url": "https://arxiv.org/pdf/2612.41826v1",
+      "abstract": "A visual tracker pairs frozen visual model components with an online tracking controller: plain program logic that maintains state and determines how those components are used across frames. Although visual models have advanced rapidly, controllers still encode manually designed choices across four operations: where to search, how to estimate target state, which templates to retain, and when to recover. We introduce Code Refinement by Agents for Tracking (CRAFT), a framework in which coding agents propose and evaluate revisions to a seed controller offline while keeping visual components and their internal inference procedures fixed. Rather than modifying all four interacting operations at once, CRAFT first scopes proposals and evaluations to each operation independently, selecting its best revision by tracking performance on a development split. A composing agent then combines the four selected revisions into one controller. Guided by evidence from earlier revisions, joint refinement returns to the coupled controller space to address interactions across operations. The resulting controller runs as plain tracker code, with no language model at inference. Using only the TNL2K training split for tracking feedback, CRAFT improves the area under the success curve (AUC) on every reported held-out benchmark. LaSOT AUC rises from 72.6% to 74.6% for a base-scale one-stream tracker and from 77.6% to 78.8% for its stronger SAM3-augmented counterpart, with both trackers gaining 2.1 to 3.0 AUC points on $\\mathrm{LaSOT}_{\\mathrm{ext}}$ and the TNL2K test split.",
+      "tldr": "A visual tracker pairs frozen visual model components with an online tracking controller: plain program logic that maintains state and determines how those components are used across frames. Although visual models have advanced rapidly, controllers still encode manually designed choices across four operations: where to search, how to estimate target state, which templates to retain, and when to recover. We introduce Code Refinement by Agents for Tracking (CRAFT), a framework in which coding agents propose and evaluate revisions to a seed controller offline while keeping visual components and their internal inference procedures fixed. Rather than modifying all four interacting operations at once, CRAFT first scopes proposals and evaluations to each operation independently, selecting its best revision by tracking performance on a development split. A composing agent then combines the four selected revisions into one controller. Guided by evidence from earlier revisions, joint refinement returns to the coupled controller space to address interactions across operations. The resulting controller runs as plain tracker code, with no language model at inference. Using only the TNL2K training split for tracking feedback, CRAFT improves the area under the success curve (AUC) on every reported held-out benchmark. LaSOT AUC rises from 72.6% to 74.6% for a base-scale one-stream tracker and from 77.6% to 78.8% for its stronger SAM3-augmented counterpart, with both trackers gaining 2.1 to 3.0 AUC points on $\\mathrm{LaSOT}_{\\mathrm{ext}}$ and the TNL2K test split."
+    },
+    {
+      "arxiv_id": "2612.44641",
+      "source": "arxiv",
+      "title": "Where Does the Video Go? Tracing and Steering Visual Evidence Flow for Hallucination Mitigation in VideoLLMs",
+      "authors": [
+        "Yukun He",
+        "Ke Liang",
+        "Tianrui Liu",
+        "Xiaoli Liang",
+        "Jun-Jie Huang"
+      ],
+      "url": "https://arxiv.org/abs/2612.44641",
+      "pdf_url": "https://arxiv.org/pdf/2612.44641v1",
+      "abstract": "Video Large Language Models (VideoLLMs) remain prone to spatial and temporal hallucinations. Existing methods often treat these two types of hallucination in isolation, steering model decoding through spatial or temporal perturbations. However, spatial and temporal understanding jointly emerge from a unified causal encoding process through which visual evidence propagates within the language model. By analyzing this process, we uncover a coarse-to-fine visual evidence pathway: the model first organizes and broadly integrates video information within and across frames, then selectively retrieves query-relevant evidence, and finally consolidates it into answer representations. Building on this finding, we propose Retrieval-Head Contrastive Decoding (RHCD), a training-free method that dynamically identifies query-relevant retrieval heads based on changes in visual attention induced by query conditioning. RHCD contrasts normal decoding with a counterfactual branch that suppresses the visual readout of these heads, thereby strengthening predictions supported by visual evidence. Experiments on video hallucination and general video understanding benchmarks demonstrate that RHCD effectively improves visual faithfulness without additional training or perturbing the input video.",
+      "tldr": "Video Large Language Models (VideoLLMs) remain prone to spatial and temporal hallucinations. Existing methods often treat these two types of hallucination in isolation, steering model decoding through spatial or temporal perturbations. However, spatial and temporal understanding jointly emerge from a unified causal encoding process through which visual evidence propagates within the language model. By analyzing this process, we uncover a coarse-to-fine visual evidence pathway: the model first organizes and broadly integrates video information within and across frames, then selectively retrieves query-relevant evidence, and finally consolidates it into answer representations. Building on this finding, we propose Retrieval-Head Contrastive Decoding (RHCD), a training-free method that dynamically identifies query-relevant retrieval heads based on changes in visual attention induced by query conditioning. RHCD contrasts normal decoding with a counterfactual branch that suppresses the visual readout of these heads, thereby strengthening predictions supported by visual evidence. Experiments on video hallucination and general video understanding benchmarks demonstrate that RHCD effectively improves visual faithfulness without additional training or perturbing the input video."
+    },
+    {
+      "arxiv_id": "2612.42025",
+      "source": "arxiv",
+      "title": "LiveHuman-Omni: Towards Unified Control of Human Appearance, Motion and Voice in Audiovisual Generation",
+      "authors": [
+        "Tengjie Li",
+        "Tao Liu",
+        "Xiyang Li",
+        "Rong Qin",
+        "Ke Lin",
+        "Shikui Tu",
+        "Youzheng Wu",
+        "Xiaodong He"
+      ],
+      "url": "https://arxiv.org/abs/2612.42025",
+      "pdf_url": "https://arxiv.org/pdf/2612.42025v1",
+      "abstract": "Human video generation often requires combining appearance, motion and voice from different sources. Yet a single reference can convey several attributes that require independent control. For example, a model may copy the performer's face from a video meant to guide motion alone, even when a portrait specifies the target identity. To enable selective control, we present LiveHuman-Omni, a unified audiovisual model with 56 input configurations in seven task families. Our Omni data pipeline pairs real target clips with references that decouple identity from motion and timbre from spoken content. Prompts specify how each reference applies to a character or the scene. Built on MiniMax H3, LiveHuman-Omni learns these combinations through multi-task supervision and refinement on high-quality clips. However, the model may still assign one character's face or voice to another despite the high audiovisual quality of the generated video. We address this via reinforcement learning (RL), rewarding identity preservation, voice matching and adherence to scripted speaking turns for each character. We also cap video preference weights for clips with confirmed identity or speaker errors, even when they score above the group mean. During RL, visual quality and identity preservation do not always improve together. We therefore use adaptive on-policy distillation to learn from an identity teacher and a quality teacher. In motion transfer, the preferred teacher can vary with initial noise, so we compare previews to select one for early video denoising. On HumanCtrl-Bench, LiveHuman-Omni ranks second among six models, four of them closed-source, with a mean generation rank of 3.00 versus 4.75 for H3. Under joint appearance, motion and voice control, target face similarity rises from 0.336 to 0.636 while mean timbre similarity remains at 0.577. The project page is at https://tjielee.github.io/LiveHuman-Omni/ .",
+      "tldr": "Human video generation often requires combining appearance, motion and voice from different sources. Yet a single reference can convey several attributes that require independent control. For example, a model may copy the performer's face from a video meant to guide motion alone, even when a portrait specifies the target identity. To enable selective control, we present LiveHuman-Omni, a unified audiovisual model with 56 input configurations in seven task families. Our Omni data pipeline pairs real target clips with references that decouple identity from motion and timbre from spoken content. Prompts specify how each reference applies to a character or the scene. Built on MiniMax H3, LiveHuman-Omni learns these combinations through multi-task supervision and refinement on high-quality clips. However, the model may still assign one character's face or voice to another despite the high audiovisual quality of the generated video. We address this via reinforcement learning (RL), rewarding identity preservation, voice matching and adherence to scripted speaking turns for each character. We also cap video preference weights for clips with confirmed identity or speaker errors, even when they score above the group mean. During RL, visual quality and identity preservation do not always improve together. We therefore use adaptive on-policy distillation to learn from an identity teacher and a quality teacher. In motion transfer, the preferred teacher can vary with initial noise, so we compare previews to select one for early video denoising. On HumanCtrl-Bench, LiveHuman-Omni ranks second among six models, four of them closed-source, with a mean generation rank of 3.00 versus 4.75 for H3. Under joint appearance, motion and voice control, target face similarity rises from 0.336 to 0.636 while mean timbre similarity remains at 0.577. The project page is at https://tjielee.github.io/LiveHuman-Omni/ ."
+    },
+    {
+      "arxiv_id": "2612.41569",
+      "source": "arxiv",
+      "title": "MemLoop: Agentic Long-Video Understanding with Active Multimodal Memory",
+      "authors": [
+        "Yifan Jiang",
+        "Jayakrishnan Unnikrishnan",
+        "Rohit Gupta",
+        "Zhimin Chen",
+        "Bhagyashree Puranik",
+        "Rui Zhao"
+      ],
+      "url": "https://arxiv.org/abs/2612.41569",
+      "pdf_url": "https://arxiv.org/pdf/2612.41569v1",
+      "abstract": "Long video understanding remains challenging, as models often fail to capture dispersed evidence and long-range temporal dependencies due to limited context. Existing works mitigate this with two kinds of agentic frameworks: text-retrieval frameworks convert the video into text in advance for the model to retrieve from, but can miss visual evidence, while frame-retrieval frameworks let the model call tools to sample frames during reasoning, but cover far less of the video within the same context. To address this dilemma, we propose MemLoop, an agentic framework that repeats a two-turn loop until ready to answer: it samples question-relevant frames (sampling turn) and records visual evidence in an active external multimodal memory (memory turn). Only the memory persists across loops while the sampled frames are cleared, expanding video coverage with minimal context growth. To train this behavior, we build a data synthesis pipeline and construct MemLoop-Traj-60K for SFT cold start and MemLoop-97K for RL training. We further introduce Loop-Aligned GRPO (LA-GRPO), which groups the loops of rollouts by loop index for finer credit assignment and rewards loops approaching the evidence. Experiments on four long-video benchmarks show that MemLoop improves Qwen2.5-VL-7B and Qwen3-VL-8B by 12.0% and 10.2% on average, setting the state of the art among agentic models on each, and even surpasses models with 10$\\times$ more parameters. Further studies verify the design of LA-GRPO and the two-turn loop framework, and show that on long videos MemLoop accesses more visual information than its context can hold.",
+      "tldr": "Long video understanding remains challenging, as models often fail to capture dispersed evidence and long-range temporal dependencies due to limited context. Existing works mitigate this with two kinds of agentic frameworks: text-retrieval frameworks convert the video into text in advance for the model to retrieve from, but can miss visual evidence, while frame-retrieval frameworks let the model call tools to sample frames during reasoning, but cover far less of the video within the same context. To address this dilemma, we propose MemLoop, an agentic framework that repeats a two-turn loop until ready to answer: it samples question-relevant frames (sampling turn) and records visual evidence in an active external multimodal memory (memory turn). Only the memory persists across loops while the sampled frames are cleared, expanding video coverage with minimal context growth. To train this behavior, we build a data synthesis pipeline and construct MemLoop-Traj-60K for SFT cold start and MemLoop-97K for RL training. We further introduce Loop-Aligned GRPO (LA-GRPO), which groups the loops of rollouts by loop index for finer credit assignment and rewards loops approaching the evidence. Experiments on four long-video benchmarks show that MemLoop improves Qwen2.5-VL-7B and Qwen3-VL-8B by 12.0% and 10.2% on average, setting the state of the art among agentic models on each, and even surpasses models with 10$\\times$ more parameters. Further studies verify the design of LA-GRPO and the two-turn loop framework, and show that on long videos MemLoop accesses more visual information than its context can hold."
+    },
+    {
+      "arxiv_id": "2612.44383",
+      "source": "arxiv",
+      "title": "CineCodeBench: A Fine-Grained, Checklist-Grounded Benchmark for Programmatic Video Recreation and Controlled Adaptation",
+      "authors": [
+        "Xingyang He",
+        "Pengyu Wang",
+        "Changtai Zhu",
+        "Jie Liu",
+        "Pengfei Wang",
+        "Jijun Cheng",
+        "Jie Liu",
+        "Xipeng Qiu"
+      ],
+      "url": "https://arxiv.org/abs/2612.44383",
+      "pdf_url": "https://arxiv.org/pdf/2612.44383v1",
+      "abstract": "Coding agents can now write code to render playable videos, yet do they master dynamic visual direction or merely assemble animated slideshows? We introduce CineCodeBench, built from 137 clips, 411 aligned tasks, and 16,923 verifiable checks. Across prompt-guided recreation, pure-video recreation, and controlled theme adaptation, it evaluates six complementary dimensions spanning choreography, semantics, and rendering quality. Among seven frontier agents, even the strongest reaches only 59.1 under dimension-level strict scoring, while visual effects remain the hardest checklist dimension under continuous scoring. Diagnostic analysis reveals heavy open-weight reliance on explicit text guidance. Removing text sharply degrades pure-video recreation; even during adaptation, open-weight models follow explicit replacement rules well yet struggle with visual alignment and motion choreography from frames. Auditing the trajectories of all 2,772 verified runs shows that they do inspect rendered frames and pick suitable rendering tools. Yet they struggle to turn visual flaws into code fixes, and still lack continuous motion modeling and visual craft inside those tools. Cross-judge and human blind audits at 95.9\\% agreement confirm protocol reliability.",
+      "tldr": "CineCodeBench以137段视频、411项任务和16,923条可核验清单，系统评测代码智能体的视频复现与主题改编能力，发现即使最强模型严格得分也仅59.1，普遍难以掌握视觉特效、连续运动编排，并将画面缺陷有效转化为代码修复。"
+    },
+    {
+      "arxiv_id": "2612.44984",
+      "source": "arxiv",
+      "title": "CodeVFX: Programmable Proxies for Controllable and Editable Visual Effects",
+      "authors": [
+        "Yuxuan Zhang",
+        "Dongxia Liu",
+        "Jiaming Liu",
+        "Liwei Wang"
+      ],
+      "url": "https://arxiv.org/abs/2612.44984",
+      "pdf_url": "https://arxiv.org/pdf/2612.44984v1",
+      "abstract": "Visual effects (VFX) integrate synthetic events into filmed or generated scenes. However, existing video generation methods lack fine-grained controllability and editability, often requiring repeated sampling without guaranteeing satisfactory results. We introduce CodeVFX, a novel framework that unifies fine-grained control and multi-round editing of visual effects through programmable proxies. Our key insight is to encode an effect's timing, placement, and appearance in an executable program that both guides diffusion rendering and preserves creative decisions across revisions. To teach the renderer to translate simplified animations into detailed effects, we reconstruct executable Three.js scenes from finished VFX shots and pair their rendered RGB proxies with the original videos. We use the resulting VFXProxy40K dataset of approximately 40K temporally aligned pairs to adapt MiniMax-H3 to follow proxy dynamics while synthesizing fine visual detail. For new shots, a coding agent programs the effect from a first frame and a text instruction. To help the agent encode cues that the renderer can reliably reproduce, we introduce Inference Harness Evolution. It uses feedback from a small set of rendered development shots to refine the agent's reusable programming guidelines once before inference. The rendered proxy serves as both a preview for the artist and a visual condition for diffusion rendering. Artists can iteratively refine the generated shot through natural language feedback. At each round, the agent modifies the parts of the existing program that govern the requested change and updates the prompt to preserve earlier requirements that still apply. The revised proxy and prompt then guide the next rendering of the shot.",
+      "tldr": "Visual effects (VFX) integrate synthetic events into filmed or generated scenes. However, existing video generation methods lack fine-grained controllability and editability, often requiring repeated sampling without guaranteeing satisfactory results. We introduce CodeVFX, a novel framework that unifies fine-grained control and multi-round editing of visual effects through programmable proxies. Our key insight is to encode an effect's timing, placement, and appearance in an executable program that both guides diffusion rendering and preserves creative decisions across revisions. To teach the renderer to translate simplified animations into detailed effects, we reconstruct executable Three.js scenes from finished VFX shots and pair their rendered RGB proxies with the original videos. We use the resulting VFXProxy40K dataset of approximately 40K temporally aligned pairs to adapt MiniMax-H3 to follow proxy dynamics while synthesizing fine visual detail. For new shots, a coding agent programs the effect from a first frame and a text instruction. To help the agent encode cues that the renderer can reliably reproduce, we introduce Inference Harness Evolution. It uses feedback from a small set of rendered development shots to refine the agent's reusable programming guidelines once before inference. The rendered proxy serves as both a preview for the artist and a visual condition for diffusion rendering. Artists can iteratively refine the generated shot through natural language feedback. At each round, the agent modifies the parts of the existing program that govern the requested change and updates the prompt to preserve earlier requirements that still apply. The revised proxy and prompt then guide the next rendering of the shot."
+    },
+    {
+      "arxiv_id": "2612.43557",
+      "source": "arxiv",
+      "title": "VILM: Voxel-Indexed Latent Memory for Video World Models",
+      "authors": [
+        "Changsong Lei",
+        "Sheng Ye",
+        "Mengfei Xia",
+        "Yuze He",
+        "Kairui Wen",
+        "Shaocong Wang",
+        "Yong-Jin Liu"
+      ],
+      "url": "https://arxiv.org/abs/2612.43557",
+      "pdf_url": "https://arxiv.org/pdf/2612.43557v1",
+      "abstract": "Video world models use explicit 3D memory to preserve spatial consistency across generated views. However, RGB-space memories store dense scene observations and require rendering and re-encoding to condition generation on a new view. We propose VILM, a voxel-indexed latent memory framework that stores observations in sparse voxels together with their source viewing geometry. Given a target camera, VILM identifies visible memory entries and uses target-conditioned attention to aggregate relevant observations into target-aligned latent features for generation. Reading directly from latent memory avoids RGB rendering and VAE re-encoding. Newly generated latent representations are incorporated into memory to support subsequent generation. VILM compresses stored observations to limit memory growth and reuses visibility information from the same readout to retrieve historical keyframes without a separate rendering pass. The retrieved keyframe latents retain their original spatial layout and complement the target-aligned conditions. Experiments on RealEstate10K and DL3DV show that VILM achieves competitive forward generation quality and improves viewpoint revisiting over the evaluated baselines, while reducing computational and memory overhead.",
+      "tldr": "Video world models use explicit 3D memory to preserve spatial consistency across generated views. However, RGB-space memories store dense scene observations and require rendering and re-encoding to condition generation on a new view. We propose VILM, a voxel-indexed latent memory framework that stores observations in sparse voxels together with their source viewing geometry. Given a target camera, VILM identifies visible memory entries and uses target-conditioned attention to aggregate relevant observations into target-aligned latent features for generation. Reading directly from latent memory avoids RGB rendering and VAE re-encoding. Newly generated latent representations are incorporated into memory to support subsequent generation. VILM compresses stored observations to limit memory growth and reuses visibility information from the same readout to retrieve historical keyframes without a separate rendering pass. The retrieved keyframe latents retain their original spatial layout and complement the target-aligned conditions. Experiments on RealEstate10K and DL3DV show that VILM achieves competitive forward generation quality and improves viewpoint revisiting over the evaluated baselines, while reducing computational and memory overhead."
+    },
+    {
+      "arxiv_id": "2612.44044",
+      "source": "arxiv",
+      "title": "Does Representation Alignment Make Video Diffusion Models Understand Intuitive Physics Better?",
+      "authors": [
+        "Tuhin Subhra De",
+        "Ayub Nur"
+      ],
+      "url": "https://arxiv.org/abs/2612.44044",
+      "pdf_url": "https://arxiv.org/pdf/2612.44044v1",
+      "abstract": "Video diffusion models produce realistic clips that still violate basic physics. VideoREPA addresses this by aligning the token-relation structure of an intermediate CogVideoX layer with a frozen VideoMAEv2 encoder, and reports more physically plausible generations. We ask whether this alignment also affects what the model represents, potentially making intuitive-physics information more linearly decodable from the diffusion transformer's activations. Probing a diffusion model on real videos first requires placing each video at a noise level. We find that adding random Gaussian noise lands an order of magnitude farther from the model's trajectory than inversion, and introduces a slight dependence on the noise seed. We compare it with four inversion schemes and adopt the best one for our experiments, although forward noising remains a much cheaper alternative with similar probe performance. We then train linear probes on CogVideoX, VideoREPA, VideoMAEv2 and V-JEPA using two challenging benchmarks, IntPhys 2 and Physion++. On IntPhys 2, all models carry a weak physics signal, and alignment leaves it essentially unchanged. VideoMAEv2, VideoREPA's own teacher, reaches an AUROC of 0.68 against 0.61 - 0.63 for the diffusion transformers, yet this advantage does not transfer through alignment. On Physion++, all models remain close to chance.",
+      "tldr": "Video diffusion models produce realistic clips that still violate basic physics. VideoREPA addresses this by aligning the token-relation structure of an intermediate CogVideoX layer with a frozen VideoMAEv2 encoder, and reports more physically plausible generations. We ask whether this alignment also affects what the model represents, potentially making intuitive-physics information more linearly decodable from the diffusion transformer's activations. Probing a diffusion model on real videos first requires placing each video at a noise level. We find that adding random Gaussian noise lands an order of magnitude farther from the model's trajectory than inversion, and introduces a slight dependence on the noise seed. We compare it with four inversion schemes and adopt the best one for our experiments, although forward noising remains a much cheaper alternative with similar probe performance. We then train linear probes on CogVideoX, VideoREPA, VideoMAEv2 and V-JEPA using two challenging benchmarks, IntPhys 2 and Physion++. On IntPhys 2, all models carry a weak physics signal, and alignment leaves it essentially unchanged. VideoMAEv2, VideoREPA's own teacher, reaches an AUROC of 0.68 against 0.61 - 0.63 for the diffusion transformers, yet this advantage does not transfer through alignment. On Physion++, all models remain close to chance."
+    },
+    {
+      "arxiv_id": "2612.42019",
+      "source": "arxiv",
+      "title": "FoMo: Generative 4D Morphing for Motion Tracking",
+      "authors": [
+        "Yuzhuo Ao",
+        "Minyue Dai",
+        "Yumeng Li",
+        "Ying-Tian Liu",
+        "Yuan-Chen Guo",
+        "Yinghao Xu",
+        "Yan-Pei Cao"
+      ],
+      "url": "https://arxiv.org/abs/2612.42019",
+      "pdf_url": "https://arxiv.org/pdf/2612.42019v1",
+      "abstract": "We present FoMo, a generative model for 4D motion tracking of a known mesh from monocular video. We formulate the problem as generative 4D morphing natively in 4D vertex trajectory space with flow matching, with FoMo most notably resolving the resulting noise-to-vertex transport ambiguity through a dual-geometry architecture. FoMo significantly outperforms prior methods on mesh tracking and, when applied to skeletal tracking, also surpasses specialized skeletal trackers. It further generalizes to in-the-wild and synthetic videos, enabling tracking of reconstructed real-world meshes, cross-identity motion capture, and the use of video generation models as 4D motion generators.",
+      "tldr": "FoMo 将单目视频中的已知网格运动跟踪建模为基于流匹配的四维顶点轨迹生成，并通过双几何架构解决噪声到顶点的映射歧义，在网格与骨骼跟踪上均优于现有方法且能泛化至真实和合成视频。"
+    },
+    {
+      "arxiv_id": "2612.42023",
+      "source": "arxiv",
+      "title": "SpectralMemory: Frequency-Aware Cache Control for Interactive Autoregressive Video Generation",
+      "authors": [
+        "Jia Li",
+        "Xiaomeng Fu"
+      ],
+      "url": "https://arxiv.org/abs/2612.42023",
+      "pdf_url": "https://arxiv.org/pdf/2612.42023v1",
+      "abstract": "Interactive autoregressive video generation requires balancing prompt responsiveness with temporal consistency. Retaining the key-value (KV) cache can hinder adaptation to a new prompt, whereas clearing it can disrupt visual continuity. Existing cache management strategies primarily focus on compressing or selectively retaining historical information. However, the roles of different memory sources in video generation remain poorly understood. By analyzing attention outputs across heads and denoising steps, we uncover a spectral division of labor among memory sources. Persistent sink memory primarily provides low-frequency information that supports global structure, whereas recent memory contributes relatively more high-frequency details that help maintain local continuity. Attention to the current block increases with motion magnitude. Motivated by these findings, we propose SpectralMemory, a training-free method that selectively attenuates high-frequency components in persistent sink values and low-frequency components in pre-switch short-term memory. The attenuation strength adapts to the semantic distance between prompts. We further introduce ARIS-256, a dedicated benchmark for interactive video generation comprising 256 prompt pairs across seven representative scenarios, from local object edits to complete scene changes. It jointly evaluates prompt adoption, source retention, and transition smoothness with scenario-specific weights. SpectralMemory achieves the highest ARIS scores on both Self-Forcing and LongLive, outperforming native caching by 2.0 and 2.4 points, respectively. Our work establishes spatial frequency as a complementary dimension to temporal position in autoregressive cache management, enabling finer control over the trade-off between prompt responsiveness and temporal consistency.",
+      "tldr": "Interactive autoregressive video generation requires balancing prompt responsiveness with temporal consistency. Retaining the key-value (KV) cache can hinder adaptation to a new prompt, whereas clearing it can disrupt visual continuity. Existing cache management strategies primarily focus on compressing or selectively retaining historical information. However, the roles of different memory sources in video generation remain poorly understood. By analyzing attention outputs across heads and denoising steps, we uncover a spectral division of labor among memory sources. Persistent sink memory primarily provides low-frequency information that supports global structure, whereas recent memory contributes relatively more high-frequency details that help maintain local continuity. Attention to the current block increases with motion magnitude. Motivated by these findings, we propose SpectralMemory, a training-free method that selectively attenuates high-frequency components in persistent sink values and low-frequency components in pre-switch short-term memory. The attenuation strength adapts to the semantic distance between prompts. We further introduce ARIS-256, a dedicated benchmark for interactive video generation comprising 256 prompt pairs across seven representative scenarios, from local object edits to complete scene changes. It jointly evaluates prompt adoption, source retention, and transition smoothness with scenario-specific weights. SpectralMemory achieves the highest ARIS scores on both Self-Forcing and LongLive, outperforming native caching by 2.0 and 2.4 points, respectively. Our work establishes spatial frequency as a complementary dimension to temporal position in autoregressive cache management, enabling finer control over the trade-off between prompt responsiveness and temporal consistency."
+    },
+    {
+      "arxiv_id": "2612.41988",
+      "source": "arxiv",
+      "title": "CoMO4D: Temporally Consistent Multi-Object 4D Generation from a Single Monocular Video",
+      "authors": [
+        "Zhenyong Wei (Tongji University",
+        "Fudan University)",
+        "Wangzheng Cheng (Tongji University)",
+        "Hao Yang (Tongji University)",
+        "Ziyi Zhu (Tongji University)",
+        "Weizhong Zhang (Fudan University)",
+        "Zhongming Jin (Tongji University)",
+        "Xian-Sheng Hua (Tongji University)"
+      ],
+      "url": "https://arxiv.org/abs/2612.41988",
+      "pdf_url": "https://arxiv.org/pdf/2612.41988v1",
+      "abstract": "Observation-conditioned generative reconstruction of temporally consistent multi object 4D scenes from a monocular video is fundamental to dynamic scene mod eling, yet existing methods often struggle to retain semantic object organization and maintain spatial and temporal consistency under occlusion. We propose CoMO4D, a structured generative 4D reconstruction framework that explicitly represents each tracked dynamic rigid object with a single shared canonical ge ometry and a sequence of frame-wise spatial states, thereby describing both the stable object structure and its time-varying spatial evolution throughout the video. CoMO4D combines monocular depth estimates with semantic cues to construct object-level point-cloud sequences. At its core is a spatiotemporal completion mechanism that integrates semantic-region and inter-object relational reasoning, cross-frame temporal reasoning, and adaptive gated fusion to aggregate comple mentary observations for canonical geometry reconstruction and consistent frame wise object-state prediction. We further construct CoScene4D, a CARLA-based 4D dataset for structured semantic, geometric, spatial, and temporal supervision. CoMO4D is trained using CARLA-based CoScene4D together with nuScenes, while V2X-Sep, Waymo, and PandaSet form three held-out test domains. Quan titative pose and foreground-appearance results on all three test datasets support cross-domain transfer of the reconstructed 4D object representation.",
+      "tldr": "Observation-conditioned generative reconstruction of temporally consistent multi object 4D scenes from a monocular video is fundamental to dynamic scene mod eling, yet existing methods often struggle to retain semantic object organization and maintain spatial and temporal consistency under occlusion. We propose CoMO4D, a structured generative 4D reconstruction framework that explicitly represents each tracked dynamic rigid object with a single shared canonical ge ometry and a sequence of frame-wise spatial states, thereby describing both the stable object structure and its time-varying spatial evolution throughout the video. CoMO4D combines monocular depth estimates with semantic cues to construct object-level point-cloud sequences. At its core is a spatiotemporal completion mechanism that integrates semantic-region and inter-object relational reasoning, cross-frame temporal reasoning, and adaptive gated fusion to aggregate comple mentary observations for canonical geometry reconstruction and consistent frame wise object-state prediction. We further construct CoScene4D, a CARLA-based 4D dataset for structured semantic, geometric, spatial, and temporal supervision. CoMO4D is trained using CARLA-based CoScene4D together with nuScenes, while V2X-Sep, Waymo, and PandaSet form three held-out test domains. Quan titative pose and foreground-appearance results on all three test datasets support cross-domain transfer of the reconstructed 4D object representation."
+    },
+    {
+      "arxiv_id": "2612.42345",
+      "source": "arxiv",
+      "title": "RPDrive: Rich Multi-Teacher Distillation for Plain Driving VLMs",
+      "authors": [
+        "Jesper Ericsson",
+        "Thomas Gustafsson",
+        "Mohammad Nazari",
+        "Truls Nyberg",
+        "Olov Andersson"
+      ],
+      "url": "https://arxiv.org/abs/2612.42345",
+      "pdf_url": "https://arxiv.org/pdf/2612.42345v1",
+      "abstract": "Vision-language models (VLMs) offer strong semantic reasoning for driving, but their 2D pre-training gives weak grounding in metric geometry and motion. Recent works distill 3D teacher features into added modules or tokens, inherit the teachers' errors, and learn motion from forecasts rather than observed flow. We introduce RPDrive, a driving VLM that distills geometry, semantics, and scene flow into its existing visual tokens, with no extra parameters or costs at inference. Offline refinement with LiDAR corrects the geometry teacher's depth, and feature refitting carries the correction into the distillation targets. The flow teacher supplies motion observed between frames, and questions at prompted pixels train the model to state depth, semantics, and motion all in language. RPDrive states depth more accurately than its raw teacher and other depth VLMs, surpasses larger models on spatial question answering, and has the lowest open-loop collision rate among compared methods, with no loss of general visual question answering ability beyond what regular language fine-tuning incurs. These results show that richer physical supervision can improve driving within a standard VLM.",
+      "tldr": "Vision-language models (VLMs) offer strong semantic reasoning for driving, but their 2D pre-training gives weak grounding in metric geometry and motion. Recent works distill 3D teacher features into added modules or tokens, inherit the teachers' errors, and learn motion from forecasts rather than observed flow. We introduce RPDrive, a driving VLM that distills geometry, semantics, and scene flow into its existing visual tokens, with no extra parameters or costs at inference. Offline refinement with LiDAR corrects the geometry teacher's depth, and feature refitting carries the correction into the distillation targets. The flow teacher supplies motion observed between frames, and questions at prompted pixels train the model to state depth, semantics, and motion all in language. RPDrive states depth more accurately than its raw teacher and other depth VLMs, surpasses larger models on spatial question answering, and has the lowest open-loop collision rate among compared methods, with no loss of general visual question answering ability beyond what regular language fine-tuning incurs. These results show that richer physical supervision can improve driving within a standard VLM."
+    },
+    {
+      "arxiv_id": "2612.41830",
+      "source": "arxiv",
+      "title": "Decoupling High-Frequency Kinematics from Open-Vocabulary Semantics for Egocentric Temporal Action Captioning",
+      "authors": [
+        "Bingxi Liu",
+        "Hong Zhang"
+      ],
+      "url": "https://arxiv.org/abs/2612.41830",
+      "pdf_url": "https://arxiv.org/pdf/2612.41830v1",
+      "abstract": "Generalist robotics policies rely on timestamped, non-overlapping action labels across untrimmed manipulation video corpora, requiring sub-second temporal partitioning and structured open-vocabulary semantics. Existing paradigms fail to deliver both: closed-set detectors localize accurately at high frame rates but use fixed taxonomies and overlapping proposals, whereas autoregressive VLM segmenters unlock open vocabularies but face a sampling-topology dilemma. Sliding-window decoding incurs cross-window overlap and heavy compute, while single-pass decoding forces temporal downsampling that aliases brief contacts. Our key insight is that kinematic boundary perception and semantic annotation operate at incompatible temporal frequencies and inductive biases, and should be decoupled. We introduce Ego-chunking, factorizing the task into a high-frequency, class-agnostic visual-kinematic partitioner (1B) and a low-frequency, interval-conditioned semantic annotator. The partitioner selectively adapts upper layers of a self-supervised video world model via identity-preserving spatial attention pooling, combines multiscale proposals with explicit temporal-difference cues, and enforces exact zero-overlap timelines via overlap-tolerant dynamic programming. Conditioned on locked intervals, a VLM annotates all segments jointly from sparse global context without boundary drift. Across 3,804 test episodes spanning unseen tasks, multi-scene transfer, and WGO-Bench, Ego-chunking guarantees 0.0% overlap while beating 9B autoregressive baselines (FLORA, EgoCaptioner) by nearly 40 points on unseen-task segment F1 at 2.4x speed. With zero robot training data, it reaches 57.2% segmentation F1@0.75 on WGO-Bench (surpassing FLORA 50.3%, GPT-6 Astra 46.0%, Refiner 42.0%) and 37.4% joint semantic F1, beating FLORA (34.5%) and all open-weight models while trailing only GPT-6 Astra (39.0%).",
+      "tldr": "Ego-chunking 将高频、类别无关的动作边界检测与低频、开放词汇语义标注解耦，在保证时间片段严格零重叠的同时显著提升自我中心视频动作分割与描述的准确率和效率。"
+    }
+  ]
+}
