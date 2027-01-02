@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-02",
+  "count": 30,
+  "papers": [
+    {
+      "arxiv_id": "2612.49493",
+      "source": "arxiv",
+      "title": "Physics Shaped by Loss: Learning and Using Physical Representations under Flow Matching and Noise Prediction",
+      "authors": [
+        "Aaron Shah",
+        "Asad Khan",
+        "Rohan Kanti",
+        "Anoop Rehman",
+        "Arpan Bhattacharya",
+        "Mahbod Sabbaghi"
+      ],
+      "url": "https://arxiv.org/abs/2612.49493",
+      "pdf_url": "https://arxiv.org/pdf/2612.49493v1",
+      "abstract": "Video generators learn internal representations of the physical world without explicit supervision on physical quantities, yet how training signals influence the acquisition and downstream use of this physical knowledge remains poorly understood. We present, to our knowledge, the first controlled interpretability study comparing how noise-prediction diffusion and linear flow matching shape physical scene representations and their use in video generation. Across tested settings and readouts, flow matching learns more faithful scene history, supporting more accurate position and motion estimates. We identify the prediction target and its interaction with loss weighting as causes of this advantage. Flow matching generates more accurate trajectories and improves more consistently with training by learning better scene representations and using them more effectively. Under linear flow matching, causal interventions show that transformers benefit more from better scene representations and U-Nets from learning to use them more effectively.",
+      "tldr": "Video generators learn internal representations of the physical world without explicit supervision on physical quantities, yet how training signals influence the acquisition and downstream use of this physical knowledge remains poorly understood. We present, to our knowledge, the first controlled interpretability study comparing how noise-prediction diffusion and linear flow matching shape physical scene representations and their use in video generation. Across tested settings and readouts, flow matching learns more faithful scene history, supporting more accurate position and motion estimates. We identify the prediction target and its interaction with loss weighting as causes of this advantage. Flow matching generates more accurate trajectories and improves more consistently with training by learning better scene representations and using them more effectively. Under linear flow matching, causal interventions show that transformers benefit more from better scene representations and U-Nets from learning to use them more effectively."
+    },
+    {
+      "arxiv_id": "2612.49467",
+      "source": "arxiv",
+      "title": "How Little Does a Frozen Video Generator Need to Reconstruct a Real Video? An Agentic Method for Video Inversion",
+      "authors": [
+        "Anne Harrington",
+        "A. Sophia Koepke",
+        "Alexei A. Efros"
+      ],
+      "url": "https://arxiv.org/abs/2612.49467",
+      "pdf_url": "https://arxiv.org/pdf/2612.49467v1",
+      "abstract": "We propose a simple agentic method for reconstructing real videos with a frozen video generation model. Given an input video, the agent proposes conditioning signals (a text prompt, a video frame, a sketch) for the video model, and then iteratively revises them by comparing the generated video with the real one. On both public and private videos, we show that a text prompt alone is enough to recover coarse scene structure. Adding a selected frame improves appearance the most, and adding a compact sketch for each frame captures motion more closely. Our agent also recovers outcomes of physics experiments from the Physics-IQ benchmark. Finally, we show that this conditioning is compact enough to serve as a lossy video compression scheme. At low bitrates we show comparable quality to standard video codecs when judged by humans, without blurring artifacts. Together, these results suggest that much of our visual world is already inside video models, and that an agent can draw it out with only a small amount of conditioning.",
+      "tldr": "We propose a simple agentic method for reconstructing real videos with a frozen video generation model. Given an input video, the agent proposes conditioning signals (a text prompt, a video frame, a sketch) for the video model, and then iteratively revises them by comparing the generated video with the real one. On both public and private videos, we show that a text prompt alone is enough to recover coarse scene structure. Adding a selected frame improves appearance the most, and adding a compact sketch for each frame captures motion more closely. Our agent also recovers outcomes of physics experiments from the Physics-IQ benchmark. Finally, we show that this conditioning is compact enough to serve as a lossy video compression scheme. At low bitrates we show comparable quality to standard video codecs when judged by humans, without blurring artifacts. Together, these results suggest that much of our visual world is already inside video models, and that an agent can draw it out with only a small amount of conditioning."
+    },
+    {
+      "arxiv_id": "2612.51179",
+      "source": "arxiv",
+      "title": "Clio: Long Video Generation with Memory Caching",
+      "authors": [
+        "Arshia Izadyari",
+        "Alireza Mirrokni",
+        "Sadegh Mohammadian",
+        "Ali Najar",
+        "Ali Behrouz"
+      ],
+      "url": "https://arxiv.org/abs/2612.51179",
+      "pdf_url": "https://arxiv.org/pdf/2612.51179v1",
+      "abstract": "Long video generation requires models to maintain visual fidelity, temporal coherence, and semantic consistency across many scenes. Diffusion Transformers provide strong generative backbones, but scaling them to long durations remains difficult because full attention over the entire video history is prohibitively expensive. Recent approaches based on neural memories offer a more scalable alternative, yet they can still struggle to retain and reuse relevant information from earlier video segments, leading to degraded coherence over long horizons. Motivated by this gap, We present Clio, a scalable framework for long video generation that enhances neural memories with a caching mechanism. Clio caches compact representations of video context at segment boundaries and retrieves relevant cached memories when generating segments. By integrating these retrieved memories with the online memory state, the model reuses long-range information without attending to all past tokens. Combining local self-attention for short-range visual detail with cached neural memories for long-range consistency, Clio enables efficient long video generation while better preserving temporal and semantic coherence across distant scenes.",
+      "tldr": "Long video generation requires models to maintain visual fidelity, temporal coherence, and semantic consistency across many scenes. Diffusion Transformers provide strong generative backbones, but scaling them to long durations remains difficult because full attention over the entire video history is prohibitively expensive. Recent approaches based on neural memories offer a more scalable alternative, yet they can still struggle to retain and reuse relevant information from earlier video segments, leading to degraded coherence over long horizons. Motivated by this gap, We present Clio, a scalable framework for long video generation that enhances neural memories with a caching mechanism. Clio caches compact representations of video context at segment boundaries and retrieves relevant cached memories when generating segments. By integrating these retrieved memories with the online memory state, the model reuses long-range information without attending to all past tokens. Combining local self-attention for short-range visual detail with cached neural memories for long-range consistency, Clio enables efficient long video generation while better preserving temporal and semantic coherence across distant scenes."
+    },
+    {
+      "arxiv_id": "2612.49567",
+      "source": "arxiv",
+      "title": "StageDraft: A Stage-Wise Planning-Guided 2D Drafting Framework for Physical Video Generation",
+      "authors": [
+        "Shuhuai Wang",
+        "Jingtong Zhao",
+        "Jiang Liu",
+        "Han Fang",
+        "Zhiyu Lin",
+        "Ruizhi Chen",
+        "Hao Sun"
+      ],
+      "url": "https://arxiv.org/abs/2612.49567",
+      "pdf_url": "https://arxiv.org/pdf/2612.49567v1",
+      "abstract": "Physical video generation aims to depict how objects interact and how those interactions change their motion or state. Even when motion looks plausible, poor framing or brief occlusion can hide the onset of contact or deformation. We propose StageDraft, a 2D draft-guided framework that makes physical events easier to observe. In image-plane spatial planning, we ask a language model to draw the subject and its reference from a fixed view that keeps the interaction visible. Stage-wise event planning infers the response from the prompt and describes the initial state, interaction, and outcome. The model generates the drawing program and descriptions together. Both use the same subject, reference object, and event sequence, so we can check each stage of the draft against its description. Our observability-guided compensation module compares sampled frames with these descriptions. It preserves more contour detail during harder-to-see stages while keeping the mean weight fixed and adds framing or timing cues as needed. The frozen MiniMax-H3 model generates the full video from the adjusted draft and prompt in one pass. Extensive experiments on two benchmarks demonstrate the effectiveness of StageDraft for physical video generation. StageDraft achieves a pass rate of 91.64% on the VBench-2.0 physics subset and scores 0.80 on PhyGenBench.",
+      "tldr": "Physical video generation aims to depict how objects interact and how those interactions change their motion or state. Even when motion looks plausible, poor framing or brief occlusion can hide the onset of contact or deformation. We propose StageDraft, a 2D draft-guided framework that makes physical events easier to observe. In image-plane spatial planning, we ask a language model to draw the subject and its reference from a fixed view that keeps the interaction visible. Stage-wise event planning infers the response from the prompt and describes the initial state, interaction, and outcome. The model generates the drawing program and descriptions together. Both use the same subject, reference object, and event sequence, so we can check each stage of the draft against its description. Our observability-guided compensation module compares sampled frames with these descriptions. It preserves more contour detail during harder-to-see stages while keeping the mean weight fixed and adds framing or timing cues as needed. The frozen MiniMax-H3 model generates the full video from the adjusted draft and prompt in one pass. Extensive experiments on two benchmarks demonstrate the effectiveness of StageDraft for physical video generation. StageDraft achieves a pass rate of 91.64% on the VBench-2.0 physics subset and scores 0.80 on PhyGenBench."
+    },
+    {
+      "arxiv_id": "2612.51197",
+      "source": "arxiv",
+      "title": "WorldRW: Consistent Long-Range World Generation by Learning to Read and Write an Online 3D Gaussian Scene",
+      "authors": [
+        "Jiahua Dong",
+        "Shuai Tang",
+        "Yu-Xiong Wang"
+      ],
+      "url": "https://arxiv.org/abs/2612.51197",
+      "pdf_url": "https://arxiv.org/pdf/2612.51197v1",
+      "abstract": "Video world models can turn a single image into a long, camera-controlled exploration, but keeping the generated world consistent as it is extended remains difficult. This requires a memory of what has been generated, yet existing memories either hold no explicit scene or are accumulated from per-frame predictions of limited fidelity, and the errors that enter them early are rarely corrected. A 3D Gaussian scene, in contrast, provides an explicit, dense 3D prior and is differentiably renderable, so revising it can be learned directly from images. Building on this, we present WorldRW, a video world model that uses one consolidated 3D Gaussian scene as its memory and learns to read and write it throughout generation. A feed-forward scene updater writes each generated segment into the scene and revises the earlier content it overlaps. A generator trained in a closed loop reads the scene, taking the layout of the world from it and repairing its local errors instead of reproducing them. The same scene serves as a 3D output that can be explored during generation. Experiments on DL3DV and RealEstate10K show that WorldRW outperforms recent world models in both consistency and realism. The advantage holds on out-of-domain scenes from Mip-NeRF 360 and Tanks and Temples. A distilled four-step student keeps this consistency at 7 fps, and on real video, the updater alone outperforms existing online feed-forward 3D Gaussian reconstruction methods. Together, these results make a revisable 3D Gaussian scene a practical memory for consistent long-range world generation. The project page is available at https://worldrw.github.io/.",
+      "tldr": "Video world models can turn a single image into a long, camera-controlled exploration, but keeping the generated world consistent as it is extended remains difficult. This requires a memory of what has been generated, yet existing memories either hold no explicit scene or are accumulated from per-frame predictions of limited fidelity, and the errors that enter them early are rarely corrected. A 3D Gaussian scene, in contrast, provides an explicit, dense 3D prior and is differentiably renderable, so revising it can be learned directly from images. Building on this, we present WorldRW, a video world model that uses one consolidated 3D Gaussian scene as its memory and learns to read and write it throughout generation. A feed-forward scene updater writes each generated segment into the scene and revises the earlier content it overlaps. A generator trained in a closed loop reads the scene, taking the layout of the world from it and repairing its local errors instead of reproducing them. The same scene serves as a 3D output that can be explored during generation. Experiments on DL3DV and RealEstate10K show that WorldRW outperforms recent world models in both consistency and realism. The advantage holds on out-of-domain scenes from Mip-NeRF 360 and Tanks and Temples. A distilled four-step student keeps this consistency at 7 fps, and on real video, the updater alone outperforms existing online feed-forward 3D Gaussian reconstruction methods. Together, these results make a revisable 3D Gaussian scene a practical memory for consistent long-range world generation. The project page is available at https://worldrw.github.io/."
+    },
+    {
+      "arxiv_id": "2612.49319",
+      "source": "arxiv",
+      "title": "ASTER: Interaction Pretraining for Video World Simulator",
+      "authors": [
+        "Haoyang Li",
+        "Yu-Wei Chao",
+        "Zhaoshuo Li",
+        "Jinwei Gu",
+        "Tsung-Yi Lin",
+        "Ming-Yu Liu",
+        "Shuran Song",
+        "Kaichun Mo"
+      ],
+      "url": "https://arxiv.org/abs/2612.49319",
+      "pdf_url": "https://arxiv.org/pdf/2612.49319v1",
+      "abstract": "A video world simulator should capture what an action alters across a scene, not merely how the acting body moves. While robot teleoperation, human video, and physics engines offer abundant physical interactions, their disparate action formats have hindered unified training. We present ASTER, an 8B video world simulator that trains jointly on 13 robot, human, and simulated datasets via a single morphology-agnostic action: the point-level 3D motion of the driving entity, the mover, paired with camera geometry. The action prescribes the mover; the model predicts its downstream physical effects. ASTER injects this conditioning into a pretrained video transformer via zero-initialized residual streams. Interaction pretraining reduces video prediction error across every evaluated domain by 19.3% on average, transferring zero-shot to the held-out DROID benchmark. Crucially, non-robotic data outperforms robot-only pretraining in five of six domains. When adapted to painting and cutting, ASTER grounds physical tool-environment contact in 73% of videos, against 17% for a text-conditioned baseline.",
+      "tldr": "A video world simulator should capture what an action alters across a scene, not merely how the acting body moves. While robot teleoperation, human video, and physics engines offer abundant physical interactions, their disparate action formats have hindered unified training. We present ASTER, an 8B video world simulator that trains jointly on 13 robot, human, and simulated datasets via a single morphology-agnostic action: the point-level 3D motion of the driving entity, the mover, paired with camera geometry. The action prescribes the mover; the model predicts its downstream physical effects. ASTER injects this conditioning into a pretrained video transformer via zero-initialized residual streams. Interaction pretraining reduces video prediction error across every evaluated domain by 19.3% on average, transferring zero-shot to the held-out DROID benchmark. Crucially, non-robotic data outperforms robot-only pretraining in five of six domains. When adapted to painting and cutting, ASTER grounds physical tool-environment contact in 73% of videos, against 17% for a text-conditioned baseline."
+    },
+    {
+      "arxiv_id": "2612.49296",
+      "source": "arxiv",
+      "title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation",
+      "authors": [
+        "Zanwei Zhou",
+        "Yizhen Zhang",
+        "Xijun Wang",
+        "Xiaobo Shu",
+        "Ziheng Chen",
+        "Yuchi Xu",
+        "Wenbo Su",
+        "Wei Shen",
+        "Bo Zheng"
+      ],
+      "url": "https://arxiv.org/abs/2612.49296",
+      "pdf_url": "https://arxiv.org/pdf/2612.49296v1",
+      "abstract": "Autoregressive video generators rely on previously generated frames to maintain temporal continuity, yet this cached history also propagates generation errors into future predictions. To prevent models from over-relying on imperfect history, we introduce \\textbf{\\ours{}}, a simple historical regularization method for long-horizon video generation. Directly dropping a fixed subset of historical key-value (KV) tokens during training fails in practice: keeping the mask fixed across denoising steps permanently excludes the same historical tokens, while removing keys alters the softmax denominator and biases attention weights. To overcome both issues, \\ours{} resamples random masks at each denoising step and replaces KV dropping with \\emph{unbiased historical value dropout}. It keeps all keys intact in the softmax to preserve original attention weights while applying standard inverted dropout exclusively to historical values, thereby preserving the expected attention output. Furthermore, we find that a model trained this way becomes naturally robust to incomplete history, allowing us to directly drop historical KV tokens at inference to both accelerate generation and further boost performance. Across Self Forcing, Causal Forcing, and LongLive, \\ours{} consistently improves visual quality, motion dynamics, and temporal stability at 60- and 240-second horizons, while reducing per-chunk inference latency by 11.1\\%.",
+      "tldr": "Autoregressive video generators rely on previously generated frames to maintain temporal continuity, yet this cached history also propagates generation errors into future predictions. To prevent models from over-relying on imperfect history, we introduce \\textbf{\\ours{}}, a simple historical regularization method for long-horizon video generation. Directly dropping a fixed subset of historical key-value (KV) tokens during training fails in practice: keeping the mask fixed across denoising steps permanently excludes the same historical tokens, while removing keys alters the softmax denominator and biases attention weights. To overcome both issues, \\ours{} resamples random masks at each denoising step and replaces KV dropping with \\emph{unbiased historical value dropout}. It keeps all keys intact in the softmax to preserve original attention weights while applying standard inverted dropout exclusively to historical values, thereby preserving the expected attention output. Furthermore, we find that a model trained this way becomes naturally robust to incomplete history, allowing us to directly drop historical KV tokens at inference to both accelerate generation and further boost performance. Across Self Forcing, Causal Forcing, and LongLive, \\ours{} consistently improves visual quality, motion dynamics, and temporal stability at 60- and 240-second horizons, while reducing per-chunk inference latency by 11.1\\%."
+    },
+    {
+      "arxiv_id": "2612.49794",
+      "source": "arxiv",
+      "title": "SparkVSR++: Interactive Video Super-Resolution via Adaptive Keyframe Propagation",
+      "authors": [
+        "Jiongze Yu",
+        "Xiangbo Gao",
+        "Pooja Verlani",
+        "Akshay Gadde",
+        "Yilin Wang",
+        "Balu Adsumilli",
+        "Ming-Hsuan Yang",
+        "Zhengzhong Tu"
+      ],
+      "url": "https://arxiv.org/abs/2612.49794",
+      "pdf_url": "https://arxiv.org/pdf/2612.49794v1",
+      "abstract": "Diffusion-based video super-resolution (VSR) produces perceptually convincing results, yet users have little control over how this ill-posed problem is resolved. Our preliminary work, SparkVSR, allows users to restore or edit a few keyframes with any image model and propagates their content through the video using a keyframe-conditioned diffusion transformer. SparkVSR++ extends it along three axes: interactivity, automation and efficiency. SparkVSR-Pro combines a longer pixel-space training window with a flow-warping objective to extend anchor propagation and improve the perception--distortion trade-off. SparkVSR-Agent automates keyframe curation through a Planning--Execution--Reflection loop. A multimodal large language model selects keyframes, inconsistent anchors are regenerated, and a critic calibrated on human ratings guides additional anchor placement in under-restored shots. At equal anchor budgets, its planner outperforms uniform and random placement in perceptual quality on two new multi-shot datasets. SparkVSR-Flash addresses the autoencoder bottleneck through distillation, achieving 26.3 frames per second for reference-free VSR at 1K on a single H200, a 7.9-fold speedup over SparkVSR-Pro. Across five benchmarks, SparkVSR-Pro in reference mode achieves state-of-the-art perceptual quality and competitive temporal consistency.",
+      "tldr": "Diffusion-based video super-resolution (VSR) produces perceptually convincing results, yet users have little control over how this ill-posed problem is resolved. Our preliminary work, SparkVSR, allows users to restore or edit a few keyframes with any image model and propagates their content through the video using a keyframe-conditioned diffusion transformer. SparkVSR++ extends it along three axes: interactivity, automation and efficiency. SparkVSR-Pro combines a longer pixel-space training window with a flow-warping objective to extend anchor propagation and improve the perception--distortion trade-off. SparkVSR-Agent automates keyframe curation through a Planning--Execution--Reflection loop. A multimodal large language model selects keyframes, inconsistent anchors are regenerated, and a critic calibrated on human ratings guides additional anchor placement in under-restored shots. At equal anchor budgets, its planner outperforms uniform and random placement in perceptual quality on two new multi-shot datasets. SparkVSR-Flash addresses the autoencoder bottleneck through distillation, achieving 26.3 frames per second for reference-free VSR at 1K on a single H200, a 7.9-fold speedup over SparkVSR-Pro. Across five benchmarks, SparkVSR-Pro in reference mode achieves state-of-the-art perceptual quality and competitive temporal consistency."
+    },
+    {
+      "arxiv_id": "2612.49580",
+      "source": "arxiv",
+      "title": "Video PageIndex: Deciding Where to Look in Video Understandin",
+      "authors": [
+        "Haixing Dai",
+        "Jun Xiao",
+        "Xiangjun Fan",
+        "Jianpeng Cheng"
+      ],
+      "url": "https://arxiv.org/abs/2612.49580",
+      "pdf_url": "https://arxiv.org/pdf/2612.49580v1",
+      "abstract": "Standard vision-language models (VLMs) typically process videos using a fixed budget of frames, routinely missing transient visual evidence and leaving frames samples minutes apart for hour-long inputs. While embedding-based clip retrieval offers a partial workaround for video-question grounding, it ignores narrative structure, prioritizes superficial visual similarity over question semantics, and lacks interpretability. To address these limitations, we introduce Video PageIndex, a training-free framework that pre-indexes videos offline into a structured outline of chapters and short segments, pairing each time window with a concise title and summary. At inference time, an VLM scores every segment description for relevance with a single forward pass, and answers using frames sampled densely within the highest-scoring windows. Across six long-video benchmarks, Video PageIndex improves backbone Muse-Glimmer and Qwen 3.5 family over uniform sampling on every benchmark. Under a 32-frame budget, it raises accuracy by relatively 25% on CG-Bench and 49% on TimeScope (up to 3-hour videos); using just 8 frames, it outperforms uniform sampling with 128 frames on LVBench, CG-Bench and TimeScope. Video PageIndex also outperforms embedding-based frame selection and adaptive keyframe sampling, and in our open-model experiments, retrieving the same number of segments by caption similarity matches VLM scoring, showing that most of the gain comes from the language index itself. Overall, Video PageIndex highlights a simple design principle: structure a video once in language, and let the model decide where to spend its visual budget before inspecting frames closely",
+      "tldr": "Standard vision-language models (VLMs) typically process videos using a fixed budget of frames, routinely missing transient visual evidence and leaving frames samples minutes apart for hour-long inputs. While embedding-based clip retrieval offers a partial workaround for video-question grounding, it ignores narrative structure, prioritizes superficial visual similarity over question semantics, and lacks interpretability. To address these limitations, we introduce Video PageIndex, a training-free framework that pre-indexes videos offline into a structured outline of chapters and short segments, pairing each time window with a concise title and summary. At inference time, an VLM scores every segment description for relevance with a single forward pass, and answers using frames sampled densely within the highest-scoring windows. Across six long-video benchmarks, Video PageIndex improves backbone Muse-Glimmer and Qwen 3.5 family over uniform sampling on every benchmark. Under a 32-frame budget, it raises accuracy by relatively 25% on CG-Bench and 49% on TimeScope (up to 3-hour videos); using just 8 frames, it outperforms uniform sampling with 128 frames on LVBench, CG-Bench and TimeScope. Video PageIndex also outperforms embedding-based frame selection and adaptive keyframe sampling, and in our open-model experiments, retrieving the same number of segments by caption similarity matches VLM scoring, showing that most of the gain comes from the language index itself. Overall, Video PageIndex highlights a simple design principle: structure a video once in language, and let the model decide where to spend its visual budget before inspecting frames closely"
+    },
+    {
+      "arxiv_id": "2612.51122",
+      "source": "arxiv",
+      "title": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
+      "authors": [
+        "Ciem Cornelissen",
+        "Sam Leroux",
+        "Pieter Simoens"
+      ],
+      "url": "https://arxiv.org/abs/2612.51122",
+      "pdf_url": "https://arxiv.org/pdf/2612.51122v1",
+      "abstract": "World models that plan from images usually need an action label for every step of every episode. LaFreeWM needs labels for only a few: it trains a compact encoder and latent dynamics model end to end on unlabeled video and learns real actions afterwards. An inverse model names the change between two frames with a discrete code, which takes the place of the action and teaches the encoder to keep track of the agent. With labels for 1% of the episodes, LaFreeWM solves 75% of planning tasks across four benchmarks. The LeWM baseline, trained on labeled episodes alone, reaches 64 to 66%, even with all episodes labeled. On PushT, where the agent is small, LaFreeWM more than doubles its success. When every episode has its own background photo, such models learn the photo instead of the agent, and planning fails. A second label-free target, the visible change between two frames, fixes this: on three benchmarks, average success returns close to the level without photos. The model is as compact as LeWM and plans at least 70 times faster than DINO-WM.",
+      "tldr": "World models that plan from images usually need an action label for every step of every episode. LaFreeWM needs labels for only a few: it trains a compact encoder and latent dynamics model end to end on unlabeled video and learns real actions afterwards. An inverse model names the change between two frames with a discrete code, which takes the place of the action and teaches the encoder to keep track of the agent. With labels for 1% of the episodes, LaFreeWM solves 75% of planning tasks across four benchmarks. The LeWM baseline, trained on labeled episodes alone, reaches 64 to 66%, even with all episodes labeled. On PushT, where the agent is small, LaFreeWM more than doubles its success. When every episode has its own background photo, such models learn the photo instead of the agent, and planning fails. A second label-free target, the visible change between two frames, fixes this: on three benchmarks, average success returns close to the level without photos. The model is as compact as LeWM and plans at least 70 times faster than DINO-WM."
+    },
+    {
+      "arxiv_id": "2612.50856",
+      "source": "arxiv",
+      "title": "Multi-Turn Hierarchical Policies with Consensus Distillation for Dense Video Captioning",
+      "authors": [
+        "Vivienne Huiling Wang",
+        "Tinghuai Wang",
+        "Joni Pajarinen"
+      ],
+      "url": "https://arxiv.org/abs/2612.50856",
+      "pdf_url": "https://arxiv.org/pdf/2612.50856v1",
+      "abstract": "Dense video captioning requires deciding which events to describe, when they occur, and how to describe them. A sequence-level reward gives little guidance on which decisions to reinforce. We present HiCoD, a hierarchy in which a planner specifies each step as a language subgoal and an executor locates and describes it. To train both policies, we develop a multi-turn hierarchical reinforcement learning algorithm that estimates how each subgoal, interval, and caption changes the expected final score. Even a high-scoring rollout can miss steps that others capture. We propose cross-level consensus distillation, in which agreement among the executor's predictions across rollouts guides which steps enter the plan. The resulting sequence of subgoals and timestamped captions trains both policies. On YouCook2 and ViTT, HiCoD surpasses existing methods in captioning and localization with two backbones.",
+      "tldr": "Dense video captioning requires deciding which events to describe, when they occur, and how to describe them. A sequence-level reward gives little guidance on which decisions to reinforce. We present HiCoD, a hierarchy in which a planner specifies each step as a language subgoal and an executor locates and describes it. To train both policies, we develop a multi-turn hierarchical reinforcement learning algorithm that estimates how each subgoal, interval, and caption changes the expected final score. Even a high-scoring rollout can miss steps that others capture. We propose cross-level consensus distillation, in which agreement among the executor's predictions across rollouts guides which steps enter the plan. The resulting sequence of subgoals and timestamped captions trains both policies. On YouCook2 and ViTT, HiCoD surpasses existing methods in captioning and localization with two backbones."
+    },
+    {
+      "arxiv_id": "2612.50153",
+      "source": "arxiv",
+      "title": "The Next Step in 3D Generation Post-Training",
+      "authors": [
+        "Cao Duy",
+        "Hong-Phuc Lai",
+        "Anh Tran",
+        "Phong Nguyen"
+      ],
+      "url": "https://arxiv.org/abs/2612.50153",
+      "pdf_url": "https://arxiv.org/pdf/2612.50153v1",
+      "abstract": "Post-training has become an effective approach for aligning generative models with human preferences and task-specific objectives, yet its application to 3D generation remains limited. Existing methods primarily target text-to-3D generation, support only specific model architectures, and rely on insufficiently justified reward and rendering designs, often yielding marginal improvements at substantial training cost. To address these limitations, we introduce Next3DGen, a unified framework that takes the next step in 3D generation post-training by supporting both text-conditioned and image-conditioned generation post-training across single-stage and multi-stage models. We systematically investigate recent efficient RL algorithms and develop a principled reward pipeline based on explicit criteria for 3D generation quality. For image-to-3D generation, Next3DGen applies complementary rewards to the reference-aligned view and its antipodal view, improving unobserved regions while preserving input alignment. For multi-stage generators, we propose tree-structured rollouts that jointly optimize geometry and texture through stage-specific credit assignment. Experiments on text-to-3D and image-to-3D benchmarks show that Next3DGen consistently improves visual quality, condition alignment, and 3D plausibility over pretrained models, substantially outperforms existing post-training methods, while maintaining training efficiency.",
+      "tldr": "Post-training has become an effective approach for aligning generative models with human preferences and task-specific objectives, yet its application to 3D generation remains limited. Existing methods primarily target text-to-3D generation, support only specific model architectures, and rely on insufficiently justified reward and rendering designs, often yielding marginal improvements at substantial training cost. To address these limitations, we introduce Next3DGen, a unified framework that takes the next step in 3D generation post-training by supporting both text-conditioned and image-conditioned generation post-training across single-stage and multi-stage models. We systematically investigate recent efficient RL algorithms and develop a principled reward pipeline based on explicit criteria for 3D generation quality. For image-to-3D generation, Next3DGen applies complementary rewards to the reference-aligned view and its antipodal view, improving unobserved regions while preserving input alignment. For multi-stage generators, we propose tree-structured rollouts that jointly optimize geometry and texture through stage-specific credit assignment. Experiments on text-to-3D and image-to-3D benchmarks show that Next3DGen consistently improves visual quality, condition alignment, and 3D plausibility over pretrained models, substantially outperforms existing post-training methods, while maintaining training efficiency."
+    },
+    {
+      "arxiv_id": "2612.50053",
+      "source": "arxiv",
+      "title": "Mask Fields in Video Diffusion Transformers: Diagnosing and Calibrating Internal Localization for Training-Free Editing",
+      "authors": [
+        "Tong Zhang",
+        "Yuxuan Cheng",
+        "Bangjie Yin",
+        "Bo Li",
+        "Yun Peng"
+      ],
+      "url": "https://arxiv.org/abs/2612.50053",
+      "pdf_url": "https://arxiv.org/pdf/2612.50053v1",
+      "abstract": "Training-free video editors often turn subject-token cross-attention from a hand-picked block into a spatio-temporal mask restricting where generation may change. Probing video diffusion transformers across blocks, backbones, and model scales reveals this signal does not behave like a coherent mask; instead, it forms an unstable latent field that shatters into scattered spatial islands and shifts sharply between consecutive frames. Intuitive layer heuristics fail in opposite directions: FlowDirector's hand-picked extraction block is the most fragmented in the network, whereas the most coherent block is an unselective trap diffusing across much of the scene. This exposes a structural split. Spatial fragmentation and temporal jitter are repairable after extraction, whereas missing figure-ground separation cannot be recovered by any smoother and requires layer selection. Natural transplants from image editing also fail on video backbones because video self-attention graphs are nearly fully connected across blocks and the frame axis is homogeneous rather than directional. We propose MAFIC, a training-free mask-field calibration framework reading all signals from the editor's existing forward pass. MAFIC scores blocks by figure-ground separation under an area prior, merges spatial fragments via local attention-conductance diffusion guided by adjacent-token self-attention affinities, and aligns consecutive frames with zero-phase bidirectional exponential filtering. Across FiVE and TGVE-2023, MAFIC stabilizes edit masks on nearly every video, jointly improves spatial overlap and temporal stability over FlowDirector, reduces background leakage without degrading target synthesis, remains effective when external segmenters fail on source-absent inserted objects, and lets FlowDirector remove velocity averaging for substantial latency reduction while exceeding default mask quality on both axes.",
+      "tldr": "Training-free video editors often turn subject-token cross-attention from a hand-picked block into a spatio-temporal mask restricting where generation may change. Probing video diffusion transformers across blocks, backbones, and model scales reveals this signal does not behave like a coherent mask; instead, it forms an unstable latent field that shatters into scattered spatial islands and shifts sharply between consecutive frames. Intuitive layer heuristics fail in opposite directions: FlowDirector's hand-picked extraction block is the most fragmented in the network, whereas the most coherent block is an unselective trap diffusing across much of the scene. This exposes a structural split. Spatial fragmentation and temporal jitter are repairable after extraction, whereas missing figure-ground separation cannot be recovered by any smoother and requires layer selection. Natural transplants from image editing also fail on video backbones because video self-attention graphs are nearly fully connected across blocks and the frame axis is homogeneous rather than directional. We propose MAFIC, a training-free mask-field calibration framework reading all signals from the editor's existing forward pass. MAFIC scores blocks by figure-ground separation under an area prior, merges spatial fragments via local attention-conductance diffusion guided by adjacent-token self-attention affinities, and aligns consecutive frames with zero-phase bidirectional exponential filtering. Across FiVE and TGVE-2023, MAFIC stabilizes edit masks on nearly every video, jointly improves spatial overlap and temporal stability over FlowDirector, reduces background leakage without degrading target synthesis, remains effective when external segmenters fail on source-absent inserted objects, and lets FlowDirector remove velocity averaging for substantial latency reduction while exceeding default mask quality on both axes."
+    },
+    {
+      "arxiv_id": "2612.51061",
+      "source": "arxiv",
+      "title": "Evolving Physics Simulators via Next-Frame Prediction with Agent Swarms",
+      "authors": [
+        "Lunjun Zhang",
+        "Jimmy Ba"
+      ],
+      "url": "https://arxiv.org/abs/2612.51061",
+      "pdf_url": "https://arxiv.org/pdf/2612.51061v1",
+      "abstract": "Humans develop a mechanistic model of the physical world through interpretable theories, and improve them with data using the scientific method. Video world models also improve with data, but store their knowledge in weights rather than verifiable symbolic laws. How can a physics simulator, which expresses such laws in code, learn from data as well? We show that a physics simulator can be evolved by minimizing next-frame prediction error on real-world robot videos, with agent swarms in place of gradient descent. The agents reconstruct a 3D world from past frames, unroll the robot's next actions, and rewrite the simulator's source code, physics included. After nearly 10,000 agent hours, the evolved simulator and its real-to-sim codebase significantly outperform Cosmos 3 Super (64B) on a held-out validation set, in pixel metrics and AI judge preference. The agents built new solvers for physics beyond MuJoCo and Newton, and the simulator outperforms both on the validation set and 16 of 20 published lab experiments. Finally, across 40 robot tasks in our evolved simulator, including humanoid whole-body control, frontier LLMs can already outperform vision-language-action (VLA) and world-action models (WAM) in model-free control, and by even more in model-based control. From pixels to physics to control, next-frame prediction can evolve a mechanistic world model that science can verify and robots can use. Website: https://www.cs.toronto.edu/~lunjun/evolving-physics-simulators/",
+      "tldr": "Humans develop a mechanistic model of the physical world through interpretable theories, and improve them with data using the scientific method. Video world models also improve with data, but store their knowledge in weights rather than verifiable symbolic laws. How can a physics simulator, which expresses such laws in code, learn from data as well? We show that a physics simulator can be evolved by minimizing next-frame prediction error on real-world robot videos, with agent swarms in place of gradient descent. The agents reconstruct a 3D world from past frames, unroll the robot's next actions, and rewrite the simulator's source code, physics included. After nearly 10,000 agent hours, the evolved simulator and its real-to-sim codebase significantly outperform Cosmos 3 Super (64B) on a held-out validation set, in pixel metrics and AI judge preference. The agents built new solvers for physics beyond MuJoCo and Newton, and the simulator outperforms both on the validation set and 16 of 20 published lab experiments. Finally, across 40 robot tasks in our evolved simulator, including humanoid whole-body control, frontier LLMs can already outperform vision-language-action (VLA) and world-action models (WAM) in model-free control, and by even more in model-based control. From pixels to physics to control, next-frame prediction can evolve a mechanistic world model that science can verify and robots can use. Website: https://www.cs.toronto.edu/~lunjun/evolving-physics-simulators/"
+    },
+    {
+      "arxiv_id": "2612.50049",
+      "source": "arxiv",
+      "title": "TTT-Scene: Persistent Scene Memory for Real-Time Interactive 4D Scene Generation",
+      "authors": [
+        "YiPeng Chen",
+        "Zhichao Ye",
+        "Xiaoyu Zhang",
+        "Donghui Shen",
+        "Chaoran Tian",
+        "Zhenzhou Fan",
+        "Guofeng Zhang",
+        "Haomin Liu"
+      ],
+      "url": "https://arxiv.org/abs/2612.50049",
+      "pdf_url": "https://arxiv.org/pdf/2612.50049v1",
+      "abstract": "Real-time interactive exploration from a reference image or video requires persistent scene memory to preserve generated content as the camera moves away and returns. Existing memory mechanisms can still alter previously generated objects, layouts, and appearances upon revisiting, even when relevant historical observations remain accessible. We introduce TTT-Scene, a scene memory method that combines persistent test-time training (TTT) states with retrieval-based history attention to retain details of generated scenes and dynamic subjects. TTT continually accumulates scene information in fixed-size states, while history attention retrieves earlier generated frames under a fixed budget based on camera-frustum coverage. The two pathways jointly refine features at every generator layer. With four-step distillation, TTT-Scene enables real-time exploration of static and dynamic scenes conditioned on reference images or videos. Saved TTT states and generated frames support subsequent revisits and can be shared with other users for independent exploration of the same scene. On a scene-revisiting benchmark constructed from the RealEstate10K test split with three types of camera trajectories, TTT-Scene outperforms ten evaluated baselines on all four aggregate revisit-consistency metrics, with controlled ablations supporting its memory design.",
+      "tldr": "Real-time interactive exploration from a reference image or video requires persistent scene memory to preserve generated content as the camera moves away and returns. Existing memory mechanisms can still alter previously generated objects, layouts, and appearances upon revisiting, even when relevant historical observations remain accessible. We introduce TTT-Scene, a scene memory method that combines persistent test-time training (TTT) states with retrieval-based history attention to retain details of generated scenes and dynamic subjects. TTT continually accumulates scene information in fixed-size states, while history attention retrieves earlier generated frames under a fixed budget based on camera-frustum coverage. The two pathways jointly refine features at every generator layer. With four-step distillation, TTT-Scene enables real-time exploration of static and dynamic scenes conditioned on reference images or videos. Saved TTT states and generated frames support subsequent revisits and can be shared with other users for independent exploration of the same scene. On a scene-revisiting benchmark constructed from the RealEstate10K test split with three types of camera trajectories, TTT-Scene outperforms ten evaluated baselines on all four aggregate revisit-consistency metrics, with controlled ablations supporting its memory design."
+    },
+    {
+      "arxiv_id": "2612.49848",
+      "source": "arxiv",
+      "title": "Continuous Time Modeling for Video Moment Retrieval based on Multimodal Large Language Model",
+      "authors": [
+        "Takehiro Imamura (Nagoya University)",
+        "Tatsuya Komatsu (LY Corporation)",
+        "Hokuto Munakata (LY Corporation)",
+        "Tomoki Toda (Nagoya University)"
+      ],
+      "url": "https://arxiv.org/abs/2612.49848",
+      "pdf_url": "https://arxiv.org/pdf/2612.49848v1",
+      "abstract": "We propose a continuous time modeling framework for video moment retrieval (VMR) with multimodal large language models (MLLMs), which localize temporal segments corresponding to a natural-language query. Unlike prior MLLM-based approaches that generate timestamps as discrete text tokens, we replace timestamp text with a special token and decode it through a dedicated Time Decoder to directly predict continuous time. We further introduce a Time Encoder that maps continuous time to the MLLM representation space, enabling seamless integration of continuous time within autoregressive generation. By the continuous time modeling, our method preserves numerical structure and allows explicit optimization with temporal regression losses. Experiments on multiple benchmarks demonstrate consistent improvements over discrete-time baselines. We also analyze alternative special-token designs and identify effective strategies for continuous-time prediction in MLLM-based VMR.",
+      "tldr": "We propose a continuous time modeling framework for video moment retrieval (VMR) with multimodal large language models (MLLMs), which localize temporal segments corresponding to a natural-language query. Unlike prior MLLM-based approaches that generate timestamps as discrete text tokens, we replace timestamp text with a special token and decode it through a dedicated Time Decoder to directly predict continuous time. We further introduce a Time Encoder that maps continuous time to the MLLM representation space, enabling seamless integration of continuous time within autoregressive generation. By the continuous time modeling, our method preserves numerical structure and allows explicit optimization with temporal regression losses. Experiments on multiple benchmarks demonstrate consistent improvements over discrete-time baselines. We also analyze alternative special-token designs and identify effective strategies for continuous-time prediction in MLLM-based VMR."
+    },
+    {
+      "arxiv_id": "2612.50011",
+      "source": "arxiv",
+      "title": "Blind Drift: Visual Token Compression Pushes Video-LLMs Toward Answering Without Seeing",
+      "authors": [
+        "Kanghee Lee",
+        "JaeHyeong Bae",
+        "Seungmin Park",
+        "Seungjin Jung",
+        "Jongwon Choi"
+      ],
+      "url": "https://arxiv.org/abs/2612.50011",
+      "pdf_url": "https://arxiv.org/pdf/2612.50011v1",
+      "abstract": "Visual token compression makes video understanding more efficient by removing redundant visual tokens, but the overall accuracy typically reported in prior work reveals little about how much the model's answers still rely on visual evidence. We find that compression tends to narrow the gap in predictions and representations between a model given video and Blind, which is the same model evaluated without video, and call this tendency Blind Drift. With Blind Drift, overall accuracy can stay roughly the same as the compressed model gains correct answers from Blind and loses correct answers that video helped produce. To mitigate the issue, we propose V-Sense, a Visual Sensitivity-aware selector that retains the visual tokens important to the model's prediction before compression. V-Sense uses the full model's own answer to compute gradients, and distills these gradients with respect to per-token attention biases into a lightweight question-aware selector that runs ahead of the frozen Video-LLM. To evaluate how well compression preserves the meaningful visual tokens, we introduce MustSee, a benchmark built from existing video question-answer (QA) sets by keeping only the questions for which a model needs video to answer correctly. On both Qwen2.5-VL-7B and LLaVA-Video-7B, V-Sense achieves state-of-the-art performance at the same token budgets across various video QA and temporal grounding benchmarks, and outperforms the strongest prior method by more than 4% on MustSee.",
+      "tldr": "Visual token compression makes video understanding more efficient by removing redundant visual tokens, but the overall accuracy typically reported in prior work reveals little about how much the model's answers still rely on visual evidence. We find that compression tends to narrow the gap in predictions and representations between a model given video and Blind, which is the same model evaluated without video, and call this tendency Blind Drift. With Blind Drift, overall accuracy can stay roughly the same as the compressed model gains correct answers from Blind and loses correct answers that video helped produce. To mitigate the issue, we propose V-Sense, a Visual Sensitivity-aware selector that retains the visual tokens important to the model's prediction before compression. V-Sense uses the full model's own answer to compute gradients, and distills these gradients with respect to per-token attention biases into a lightweight question-aware selector that runs ahead of the frozen Video-LLM. To evaluate how well compression preserves the meaningful visual tokens, we introduce MustSee, a benchmark built from existing video question-answer (QA) sets by keeping only the questions for which a model needs video to answer correctly. On both Qwen2.5-VL-7B and LLaVA-Video-7B, V-Sense achieves state-of-the-art performance at the same token budgets across various video QA and temporal grounding benchmarks, and outperforms the strongest prior method by more than 4% on MustSee."
+    },
+    {
+      "arxiv_id": "2612.49472",
+      "source": "arxiv",
+      "title": "ScoutNVS: Learning Where to Look for Long-Context Real-Time View Synthesis",
+      "authors": [
+        "Youngrae Kim",
+        "Srinivas Kaza",
+        "Stephen Lombardi",
+        "Tiancheng Sun",
+        "Kathryn Heal",
+        "C. -C. Jay Kuo",
+        "Peter Anthony Beerel",
+        "Xuan Luo"
+      ],
+      "url": "https://arxiv.org/abs/2612.49472",
+      "pdf_url": "https://arxiv.org/pdf/2612.49472v1",
+      "abstract": "Online novel view synthesis (NVS) renders a scene from a synthetic viewpoint using only the frames observed so far. When a camera operates continuously (e.g., AR/VR headsets or mobile robots) this context can grow long. Each new frame may reveal surfaces that were previously occluded. Most methods often struggle to efficiently incorporate this new information. They either sacrifice detail by packing new observations into a fixed-size world state, or sacrifice runtime performance by growing the state. Each target view only needs a tiny portion of the context to render properly. We present ScoutNVS, a near-real-time streaming novel-view synthesis model, to exploit this property. A low-resolution streaming \"scout\" processes every frame, and its attention pattern is used to select the regions of stored frames from which a high-resolution model renders the target view. With a fixed number of selected regions, the cost of high-resolution rendering does not grow with the context length. Experiments show that ScoutNVS keeps improving as the context grows and recovers content observed hundreds of frames ago, while rendering in near real time (25-30 FPS, $512^2$). These results suggest that long context helps view synthesis, if the model knows where to look.",
+      "tldr": "Online novel view synthesis (NVS) renders a scene from a synthetic viewpoint using only the frames observed so far. When a camera operates continuously (e.g., AR/VR headsets or mobile robots) this context can grow long. Each new frame may reveal surfaces that were previously occluded. Most methods often struggle to efficiently incorporate this new information. They either sacrifice detail by packing new observations into a fixed-size world state, or sacrifice runtime performance by growing the state. Each target view only needs a tiny portion of the context to render properly. We present ScoutNVS, a near-real-time streaming novel-view synthesis model, to exploit this property. A low-resolution streaming \"scout\" processes every frame, and its attention pattern is used to select the regions of stored frames from which a high-resolution model renders the target view. With a fixed number of selected regions, the cost of high-resolution rendering does not grow with the context length. Experiments show that ScoutNVS keeps improving as the context grows and recovers content observed hundreds of frames ago, while rendering in near real time (25-30 FPS, $512^2$). These results suggest that long context helps view synthesis, if the model knows where to look."
+    },
+    {
+      "arxiv_id": "2612.49990",
+      "source": "arxiv",
+      "title": "DualChainME: Dual-Stream Denoising with Holistic and Chain Views for Text-Based Human Motion Editing",
+      "authors": [
+        "Xinyang Yuan",
+        "Yu Xie",
+        "Peng Cheng",
+        "Youqiang Gui",
+        "Yiguo Zhu",
+        "Fanglong Wu"
+      ],
+      "url": "https://arxiv.org/abs/2612.49990",
+      "pdf_url": "https://arxiv.org/pdf/2612.49990v1",
+      "abstract": "In text-based human motion editing, moving one limb requires timing with the body. Shared source features let edited and unedited limbs mix. Isolating limbs can disrupt coordination. We propose DualChainME, a diffusion editor separating source access from target coordination. One stream reads the full source. The other limits source access to each kinematic chain's own tokens. Source anchoring pulls predictions toward the source, limiting deviation. Cross-chain target attention lets chains exchange target features. Symmetric three-branch supervision trains both streams and their combination to predict the same complete edit. For the fused embedding, additional margin triplet supervision favors the matching instruction over a negative prompt. At inference, dual-endpoint fusion (Dual-EP) averages clean motions from separate trajectories. On MotionFix, DualChainME lowers Test-Set average rank (AvgR) by 12% over OmniME and raises R@1. Fusion limits chain deviation. The R@1 lead widens on unseen sources. On zero-shot STANCE, Batch R@1 rises 17% relative.",
+      "tldr": "In text-based human motion editing, moving one limb requires timing with the body. Shared source features let edited and unedited limbs mix. Isolating limbs can disrupt coordination. We propose DualChainME, a diffusion editor separating source access from target coordination. One stream reads the full source. The other limits source access to each kinematic chain's own tokens. Source anchoring pulls predictions toward the source, limiting deviation. Cross-chain target attention lets chains exchange target features. Symmetric three-branch supervision trains both streams and their combination to predict the same complete edit. For the fused embedding, additional margin triplet supervision favors the matching instruction over a negative prompt. At inference, dual-endpoint fusion (Dual-EP) averages clean motions from separate trajectories. On MotionFix, DualChainME lowers Test-Set average rank (AvgR) by 12% over OmniME and raises R@1. Fusion limits chain deviation. The R@1 lead widens on unseen sources. On zero-shot STANCE, Batch R@1 rises 17% relative."
+    },
+    {
+      "arxiv_id": "2612.49648",
+      "source": "arxiv",
+      "title": "Improving Neural Rendering in Distractor-Corrupted Scenes via Uncertainty-Guided Diffusion",
+      "authors": [
+        "Zhan Li",
+        "Wenjie Mu",
+        "Jingxiao Han",
+        "Tong Wu",
+        "Ziniu Liu",
+        "Chuanzhou Su",
+        "Xuanyi Shen",
+        "Fan Lu",
+        "Junqiao Zhao",
+        "Tiantian Feng",
+        "Chen Ye",
+        "Guang Chen"
+      ],
+      "url": "https://arxiv.org/abs/2612.49648",
+      "pdf_url": "https://arxiv.org/pdf/2612.49648v1",
+      "abstract": "Diffusion-based generative restoration can further improve rendering quality, but typically requires clean, distractor-free supervision, which is unavailable in distractor-corrupted scenes; directly applying frozen generative priors avoids this requirement but limits adaptation to scene-specific degradations. We propose UG-Diff, an uncertainty-guided diffusion restoration framework that learns static structure restoration directly from observations containing transient distractors, without requiring clean supervision or additional annotations. Our key insight is to use uncertainty as a conditioning signal to modulate the diffusion input, enabling the model to jointly learn static structure restoration and transient distractor fitting within a unified framework to match the training targets, thereby preventing distractors in the supervision from contaminating the generative prior. Specifically, we design an Uncertainty Mixing Strategy that adaptively modulates the diffusion input with uncertainty characterizing distractors, allowing the model to learn an uncertainty-conditioned mapping directly from distractor-corrupted supervision: in low-uncertainty regions, it draws more on the original rendering to restore static structures; as uncertainty increases, the perturbation progressively intensifies, shifting reliance toward generative priors to fit distractors; at inference, setting the uncertainty to zero reduces the learned behavior to static structure restoration. We further introduce Multi-view Condition Injection, which aggregates complementary cues from multiple reference views to compensate for insufficient single-view information, effectively supporting both static structure restoration and distractor fitting. Experiments on diverse distractor-corrupted datasets demonstrate that UG-Diff consistently outperforms existing baselines.",
+      "tldr": "Diffusion-based generative restoration can further improve rendering quality, but typically requires clean, distractor-free supervision, which is unavailable in distractor-corrupted scenes; directly applying frozen generative priors avoids this requirement but limits adaptation to scene-specific degradations. We propose UG-Diff, an uncertainty-guided diffusion restoration framework that learns static structure restoration directly from observations containing transient distractors, without requiring clean supervision or additional annotations. Our key insight is to use uncertainty as a conditioning signal to modulate the diffusion input, enabling the model to jointly learn static structure restoration and transient distractor fitting within a unified framework to match the training targets, thereby preventing distractors in the supervision from contaminating the generative prior. Specifically, we design an Uncertainty Mixing Strategy that adaptively modulates the diffusion input with uncertainty characterizing distractors, allowing the model to learn an uncertainty-conditioned mapping directly from distractor-corrupted supervision: in low-uncertainty regions, it draws more on the original rendering to restore static structures; as uncertainty increases, the perturbation progressively intensifies, shifting reliance toward generative priors to fit distractors; at inference, setting the uncertainty to zero reduces the learned behavior to static structure restoration. We further introduce Multi-view Condition Injection, which aggregates complementary cues from multiple reference views to compensate for insufficient single-view information, effectively supporting both static structure restoration and distractor fitting. Experiments on diverse distractor-corrupted datasets demonstrate that UG-Diff consistently outperforms existing baselines."
+    },
+    {
+      "arxiv_id": "2612.50862",
+      "source": "arxiv",
+      "title": "Splice: Vision-Language Models Share Perception, Not Reasoning",
+      "authors": [
+        "Qiang Zhou",
+        "Heng Zhang",
+        "Jingtong Hu"
+      ],
+      "url": "https://arxiv.org/abs/2612.50862",
+      "pdf_url": "https://arxiv.org/pdf/2612.50862v1",
+      "abstract": "Independently trained vision-language models (VLMs) come to represent the world alike, but similarity does not say whether one model can continue a computation that another has begun. We test this on video question answering with closed-form linear maps alone: a source VLM watches the video, and a frozen target from another family answers without seeing a pixel. A target accepts the source's hidden state anywhere in the first third of its depth, but the third that follows, where it relates the frames to one another, it has to compute for itself. Splice therefore stops the source after a third of its layers, maps one hidden state into the target, and lets the target run the rest. With Splice and sources from four families, an 8B target keeps 79-97% of the gain it gets from watching the video itself on VSI-Bench and RoboMME; prior closed-form transfer of its key-value cache, layer by layer, keeps 34-72%. One 2B source serves four targets from three families, up to 32B, and three answer as well as when they watch the video themselves. The target sets where the models meet and the source sets how much is kept; neither similarity nor predictability marks the boundary. With the source's state, the target even answers questions that the source itself gets wrong. VLMs thus share what they perceive, up to a linear map, but not the computation that follows: a small model can watch once, and larger models from other families can think.",
+      "tldr": "Independently trained vision-language models (VLMs) come to represent the world alike, but similarity does not say whether one model can continue a computation that another has begun. We test this on video question answering with closed-form linear maps alone: a source VLM watches the video, and a frozen target from another family answers without seeing a pixel. A target accepts the source's hidden state anywhere in the first third of its depth, but the third that follows, where it relates the frames to one another, it has to compute for itself. Splice therefore stops the source after a third of its layers, maps one hidden state into the target, and lets the target run the rest. With Splice and sources from four families, an 8B target keeps 79-97% of the gain it gets from watching the video itself on VSI-Bench and RoboMME; prior closed-form transfer of its key-value cache, layer by layer, keeps 34-72%. One 2B source serves four targets from three families, up to 32B, and three answer as well as when they watch the video themselves. The target sets where the models meet and the source sets how much is kept; neither similarity nor predictability marks the boundary. With the source's state, the target even answers questions that the source itself gets wrong. VLMs thus share what they perceive, up to a linear map, but not the computation that follows: a small model can watch once, and larger models from other families can think."
+    },
+    {
+      "arxiv_id": "2612.50699",
+      "source": "arxiv",
+      "title": "COVE: Concept Vocabulary Evolution for Streaming Continual Visual Instruction Tuning",
+      "authors": [
+        "Zixin Tong",
+        "Zhiqiang Gao",
+        "Yang Li"
+      ],
+      "url": "https://arxiv.org/abs/2612.50699",
+      "pdf_url": "https://arxiv.org/pdf/2612.50699v1",
+      "abstract": "Continual Visual Instruction Tuning (CVIT) aims to enable multimodal large language models to continuously acquire new vision-language knowledge while retaining previously learned knowledge. Recent studies move toward more realistic streaming settings, where heterogeneous data arrive as interleaved and dynamically evolving distributions. In such streams, both the reuse of accumulated knowledge and the demand for additional adaptation capacity vary over time, making existing network expansion strategies difficult to match to varying adaptation demands. To address this challenge, we propose Concept Vocabulary Evolution (COVE), which organizes continual adaptation as an evolving vocabulary to accommodate varying adaptation demands. Specifically, COVE decomposes each incoming sample over the accumulated vocabulary, selectively refining reusable historical units when they sufficiently represent the sample, while reconstruction residuals drive the discovery of additional units when existing capacity becomes insufficient. Extensive experiments demonstrate that COVE improves continual performance and substantially reduces catastrophic forgetting, while further analyses show that the learned vocabulary dynamically evolves with the changing demands of the stream.",
+      "tldr": "Continual Visual Instruction Tuning (CVIT) aims to enable multimodal large language models to continuously acquire new vision-language knowledge while retaining previously learned knowledge. Recent studies move toward more realistic streaming settings, where heterogeneous data arrive as interleaved and dynamically evolving distributions. In such streams, both the reuse of accumulated knowledge and the demand for additional adaptation capacity vary over time, making existing network expansion strategies difficult to match to varying adaptation demands. To address this challenge, we propose Concept Vocabulary Evolution (COVE), which organizes continual adaptation as an evolving vocabulary to accommodate varying adaptation demands. Specifically, COVE decomposes each incoming sample over the accumulated vocabulary, selectively refining reusable historical units when they sufficiently represent the sample, while reconstruction residuals drive the discovery of additional units when existing capacity becomes insufficient. Extensive experiments demonstrate that COVE improves continual performance and substantially reduces catastrophic forgetting, while further analyses show that the learned vocabulary dynamically evolves with the changing demands of the stream."
+    },
+    {
+      "arxiv_id": "2612.50056",
+      "source": "arxiv",
+      "title": "Goal-Directed Language Generation with Born Machines",
+      "authors": [
+        "Sihan Wang",
+        "Di Luo"
+      ],
+      "url": "https://arxiv.org/abs/2612.50056",
+      "pdf_url": "https://arxiv.org/pdf/2612.50056v1",
+      "abstract": "Controllable language generation, the ability to produce fluent text that satisfies explicit requirements, is a fundamental capability for reliable artificial intelligence. Anticipating these requirements is challenging for autoregressive language models because the space of possible future continuations grows exponentially. We introduce BornGuide, a quantum-informed framework for goal-directed language generation that exploits two complementary properties of Born machines. First, interference between complex amplitudes enriches their representational power, enabling expressive probabilistic modeling. Second, their joint-state representation supports conditioning without a prescribed order or direction of inference, allowing information about multiple future requirements to guide present decisions. We harness these properties through a unified Born-machine lookahead score for hard constraints and soft preferences, with an efficient backward tensor-contraction algorithm that is exact under the auxiliary model for compact constraint representations. At matched parameter budgets, complex Born machines achieve higher local predictive fidelity than real-valued matrix product states and hidden Markov models for GPT-2 Large and GPT-2 XL. We demonstrate BornGuide on three important tasks: text infilling, lexically constrained generation, and detoxification. Using the same auxiliary guide, BornGuide outperforms the reported state-of-the-art baselines in generation-quality and toxicity metrics across these tasks. BornGuide demonstrates a physics-for-AI approach to controllable generation, harnessing the principles of quantum physics for tractable future-aware inference without updating language-model parameters.",
+      "tldr": "Controllable language generation, the ability to produce fluent text that satisfies explicit requirements, is a fundamental capability for reliable artificial intelligence. Anticipating these requirements is challenging for autoregressive language models because the space of possible future continuations grows exponentially. We introduce BornGuide, a quantum-informed framework for goal-directed language generation that exploits two complementary properties of Born machines. First, interference between complex amplitudes enriches their representational power, enabling expressive probabilistic modeling. Second, their joint-state representation supports conditioning without a prescribed order or direction of inference, allowing information about multiple future requirements to guide present decisions. We harness these properties through a unified Born-machine lookahead score for hard constraints and soft preferences, with an efficient backward tensor-contraction algorithm that is exact under the auxiliary model for compact constraint representations. At matched parameter budgets, complex Born machines achieve higher local predictive fidelity than real-valued matrix product states and hidden Markov models for GPT-2 Large and GPT-2 XL. We demonstrate BornGuide on three important tasks: text infilling, lexically constrained generation, and detoxification. Using the same auxiliary guide, BornGuide outperforms the reported state-of-the-art baselines in generation-quality and toxicity metrics across these tasks. BornGuide demonstrates a physics-for-AI approach to controllable generation, harnessing the principles of quantum physics for tractable future-aware inference without updating language-model parameters."
+    },
+    {
+      "arxiv_id": "2612.50494",
+      "source": "arxiv",
+      "title": "DuplexBridge: Enabling Full-Duplex GUI Interaction with Turn-Based Large Multimodal Models",
+      "authors": [
+        "Caoyuan Ma",
+        "Zhimin Zhang",
+        "Ji Zhao",
+        "Taiqiang Wu",
+        "Wenzheng Chang",
+        "Haiyuan Wan",
+        "Shuai Dong",
+        "Xuehui Wang",
+        "Yongfu Zhu",
+        "Wenqi Shao",
+        "Yinqiang Zheng"
+      ],
+      "url": "https://arxiv.org/abs/2612.50494",
+      "pdf_url": "https://arxiv.org/pdf/2612.50494v1",
+      "abstract": "OpenAI's Skydive streams desktop video and speech to a proprietary GPT planner that required a costly subscription at launch. Open-source assistants can use cheaper third-party planners, but common turn-based APIs can stream replies without accepting new input during generation. We introduce DuplexBridge, an interaction layer that places a small, fine-tuned native full-duplex model between the client and the planning API. We decouple continuous observation from on-demand planning. The model watches for progress without repeatedly asking the planner whether to wait, and accepts corrections while the planner works. We derive supervision from visible results, tool feedback and contrasting instruction histories. We evaluate the interaction control layer offline on Workday-50 and end-to-end performance live in AnyDive across 92 tasks (DeepSeek V4.1 Flash). On Workday-50, the controller achieves 49/50 (98.0%) crossed edit revocations, 23/25 (92.0%) four-way authorization-and-rescheduling accuracy, and zero invalid outputs. Live in AnyDive, DuplexBridge achieves the highest completion rate (95.7%, 88/92) with zero erroneous deliveries, cuts matched-success planner calls by 91.5% vs. high-speed async polling (2,612 to 223) and 70.3% vs. AnyDive (752 to 223), and achieves the fastest median publish-to-delivery latency (1.87 s vs. 1.99 s async and 5.24 s AnyDive) with only 4.6% host-fallback calls.",
+      "tldr": "OpenAI's Skydive streams desktop video and speech to a proprietary GPT planner that required a costly subscription at launch. Open-source assistants can use cheaper third-party planners, but common turn-based APIs can stream replies without accepting new input during generation. We introduce DuplexBridge, an interaction layer that places a small, fine-tuned native full-duplex model between the client and the planning API. We decouple continuous observation from on-demand planning. The model watches for progress without repeatedly asking the planner whether to wait, and accepts corrections while the planner works. We derive supervision from visible results, tool feedback and contrasting instruction histories. We evaluate the interaction control layer offline on Workday-50 and end-to-end performance live in AnyDive across 92 tasks (DeepSeek V4.1 Flash). On Workday-50, the controller achieves 49/50 (98.0%) crossed edit revocations, 23/25 (92.0%) four-way authorization-and-rescheduling accuracy, and zero invalid outputs. Live in AnyDive, DuplexBridge achieves the highest completion rate (95.7%, 88/92) with zero erroneous deliveries, cuts matched-success planner calls by 91.5% vs. high-speed async polling (2,612 to 223) and 70.3% vs. AnyDive (752 to 223), and achieves the fastest median publish-to-delivery latency (1.87 s vs. 1.99 s async and 5.24 s AnyDive) with only 4.6% host-fallback calls."
+    },
+    {
+      "arxiv_id": "2612.49553",
+      "source": "arxiv",
+      "title": "When to Resize, When to Prune? Training-Free Visual Token Compression via Rate-Distortion Routing and On-Manifold Selection",
+      "authors": [
+        "Rui Peng"
+      ],
+      "url": "https://arxiv.org/abs/2612.49553",
+      "pdf_url": "https://arxiv.org/pdf/2612.49553v1",
+      "abstract": "Dynamic-resolution vision-language models (VLMs) preserve fine detail through thousands of 2D rotary visual tokens, incurring quadratic vision-encoding and prefill costs. Yet recent audits expose a resizing paradox: at matched token budgets, simple pixel resizing often outperforms training-free pruners and mergers on dense scenes, while failing on tight-budget charts and ultra-high-resolution visual search. We trace this paradox to two coupled failures: allocation blindness, where static pruning punches out-of-distribution holes in dense images while resizing blurs tiny targets, and off-manifold compression, where merging and naive selection distort token geometry or waste slots on blank canvas. We present ReSnap, a training-free, zero-threshold framework pairing RD-Router -- which balances cross-scale resize distortion against spatially calibrated effective rank to route each image across pure resizing, pre-scaling, or full-resolution pruning -- with ManifoldSnap, which snaps uncentered foreground weights strictly onto intact tokens via lightweight Voronoi-medoid quantization. Across full benchmarks on Qwen3.5-9B and Qwen3-VL-4B, ReSnap beats resizing and prior methods at every budget while accelerating 4K serving with shorter reasoning traces.",
+      "tldr": "Dynamic-resolution vision-language models (VLMs) preserve fine detail through thousands of 2D rotary visual tokens, incurring quadratic vision-encoding and prefill costs. Yet recent audits expose a resizing paradox: at matched token budgets, simple pixel resizing often outperforms training-free pruners and mergers on dense scenes, while failing on tight-budget charts and ultra-high-resolution visual search. We trace this paradox to two coupled failures: allocation blindness, where static pruning punches out-of-distribution holes in dense images while resizing blurs tiny targets, and off-manifold compression, where merging and naive selection distort token geometry or waste slots on blank canvas. We present ReSnap, a training-free, zero-threshold framework pairing RD-Router -- which balances cross-scale resize distortion against spatially calibrated effective rank to route each image across pure resizing, pre-scaling, or full-resolution pruning -- with ManifoldSnap, which snaps uncentered foreground weights strictly onto intact tokens via lightweight Voronoi-medoid quantization. Across full benchmarks on Qwen3.5-9B and Qwen3-VL-4B, ReSnap beats resizing and prior methods at every budget while accelerating 4K serving with shorter reasoning traces."
+    },
+    {
+      "arxiv_id": "2612.49989",
+      "source": "arxiv",
+      "title": "TraceForcing: Learning from Persistent Interaction Traces for Fine-Grained Hand-Object Interaction Video Understanding",
+      "authors": [
+        "Juntong Li",
+        "Lingwei Dang",
+        "Shenghui Huang",
+        "Zhenhao Zhang",
+        "Jiaxin Liu",
+        "Qingxin Xiao",
+        "Hanqing Wang",
+        "Tianxiao Chen",
+        "Qingyao Wu"
+      ],
+      "url": "https://arxiv.org/abs/2612.49989",
+      "pdf_url": "https://arxiv.org/pdf/2612.49989v1",
+      "abstract": "Fine-grained hand-object interaction (HOI) understanding is not merely about recognizing hands, objects, and actions in individual frames. It requires preserving a persistent interaction trace: who interacts with what, where contact occurs, and how these relations evolve into manipulation processes and state changes over time. However, existing approaches typically model entities, trajectories, or semantic relations as isolated structured cues, lacking a unified mechanism to preserve localized contact evidence and persistent hand-object identities throughout videos. In this work, we propose TraceForce-HOI, a unified framework that models HOI videos through Persistent Interaction Traces, a structured representation capturing hand entities, object instances, contact evidence, and interaction state evolution. To construct reliable traces, we introduce Fast-Slow Trace Identification, which combines dense interaction-aware perception with sparse temporal propagation to capture short-lived contact dynamics while maintaining consistent instance identities over time. The resulting traces are encoded in both pixel and latent spaces through HOI mask videos and instance-aware trace marks, exposing entity identities, active-object states, and localized interaction evidence to the model. Furthermore, we introduce causal identity and contact-attribution constraints to regularize intermediate visual representations, ensuring that interaction evidence remains anchored to the correct entities throughout the video. Extensive experiments demonstrate that TraceForce-HOI achieves significant improvements in fine-grained HOI video understanding, particularly on tasks requiring persistent instance association and interaction evolution modeling, including procedural understanding, state transition recognition, and object part-level comprehension.",
+      "tldr": "Fine-grained hand-object interaction (HOI) understanding is not merely about recognizing hands, objects, and actions in individual frames. It requires preserving a persistent interaction trace: who interacts with what, where contact occurs, and how these relations evolve into manipulation processes and state changes over time. However, existing approaches typically model entities, trajectories, or semantic relations as isolated structured cues, lacking a unified mechanism to preserve localized contact evidence and persistent hand-object identities throughout videos. In this work, we propose TraceForce-HOI, a unified framework that models HOI videos through Persistent Interaction Traces, a structured representation capturing hand entities, object instances, contact evidence, and interaction state evolution. To construct reliable traces, we introduce Fast-Slow Trace Identification, which combines dense interaction-aware perception with sparse temporal propagation to capture short-lived contact dynamics while maintaining consistent instance identities over time. The resulting traces are encoded in both pixel and latent spaces through HOI mask videos and instance-aware trace marks, exposing entity identities, active-object states, and localized interaction evidence to the model. Furthermore, we introduce causal identity and contact-attribution constraints to regularize intermediate visual representations, ensuring that interaction evidence remains anchored to the correct entities throughout the video. Extensive experiments demonstrate that TraceForce-HOI achieves significant improvements in fine-grained HOI video understanding, particularly on tasks requiring persistent instance association and interaction evolution modeling, including procedural understanding, state transition recognition, and object part-level comprehension."
+    },
+    {
+      "arxiv_id": "2612.50114",
+      "source": "arxiv",
+      "title": "When Perspective Becomes Control: Verifying Role-Conditioned Image Generation",
+      "authors": [
+        "Hyunsuk Chung",
+        "Soyeon Caren Han",
+        "Kyungreem Han",
+        "Sang-Wook Yi"
+      ],
+      "url": "https://arxiv.org/abs/2612.50114",
+      "pdf_url": "https://arxiv.org/pdf/2612.50114v1",
+      "abstract": "Role prompts are increasingly used in image generation as a soft form of control, allowing users to render scenes from perspectives such as a newcomer, visitor, local resident, or urban planner. Unlike explicit controls such as masks, poses, layouts, or object instructions, role prompts do not define a fixed visual target, making their effects difficult to verify. We frame role-conditioned image generation as a verification problem for open-ended semantic controllability and pluralistic visual exploration. Using preliminary urban-scene examples across multiple roles and models, we show that role prompts may materialise through foreground embodiment, local salience, spatial emphasis, demographic cues, occupational proxies, or broader scene reconstruction, while caption-level descriptions often collapse these differences into generic summaries. We propose an evaluation lens based on emergence, consistency, recoverability, and semantic appropriateness, arguing that such generation requires both computational analysis and interpretive engagement with humanities and social sciences.",
+      "tldr": "Role prompts are increasingly used in image generation as a soft form of control, allowing users to render scenes from perspectives such as a newcomer, visitor, local resident, or urban planner. Unlike explicit controls such as masks, poses, layouts, or object instructions, role prompts do not define a fixed visual target, making their effects difficult to verify. We frame role-conditioned image generation as a verification problem for open-ended semantic controllability and pluralistic visual exploration. Using preliminary urban-scene examples across multiple roles and models, we show that role prompts may materialise through foreground embodiment, local salience, spatial emphasis, demographic cues, occupational proxies, or broader scene reconstruction, while caption-level descriptions often collapse these differences into generic summaries. We propose an evaluation lens based on emergence, consistency, recoverability, and semantic appropriateness, arguing that such generation requires both computational analysis and interpretive engagement with humanities and social sciences."
+    },
+    {
+      "arxiv_id": "2612.50051",
+      "source": "arxiv",
+      "title": "E3G: Efficient 3D Scene Generation via Consistent Equal-Area Panoramic Synthesis",
+      "authors": [
+        "Zhaopei Han",
+        "Xiaoyu Zhang",
+        "Xiaojun Xiang",
+        "Shuolin Xu",
+        "Feng Zhou",
+        "Jingjiao You",
+        "Guofeng Zhang",
+        "Haomin Liu"
+      ],
+      "url": "https://arxiv.org/abs/2612.50051",
+      "pdf_url": "https://arxiv.org/pdf/2612.50051v1",
+      "abstract": "Realistic 3D environments with coherent spatial structure are central to immersive simulation and interactive exploration. Recent generative approaches leverage panoramic synthesis to provide broader scene coverage than perspective images, reducing ambiguities caused by limited fields of view. However, generating dense panoramic videos is computationally expensive, and cross-view consistency remains challenging. We present E3G, a framework for efficient, spatially consistent 3D scene generation. Given a partially observed scene and target camera poses, E3G directly synthesizes sparse panoramas at the requested viewpoints. Our key design is to jointly denoise these panoramas on a cylindrical equal-area (CEA) grid, coordinating completion across views while avoiding intermediate frames and reducing polar oversampling, thereby improving generation efficiency. Target-aligned geometric renderings guide this process, with CEA-RoPE encoding spherical relationships to preserve panoramic continuity and local structure. We further apply few-step distillation to substantially accelerate generation while retaining cross-view consistency. Experiments on indoor and outdoor scenes show higher visual fidelity and cross-view geometric consistency with substantially faster generation than the compared video baselines. Code and dataset will be released.",
+      "tldr": "Realistic 3D environments with coherent spatial structure are central to immersive simulation and interactive exploration. Recent generative approaches leverage panoramic synthesis to provide broader scene coverage than perspective images, reducing ambiguities caused by limited fields of view. However, generating dense panoramic videos is computationally expensive, and cross-view consistency remains challenging. We present E3G, a framework for efficient, spatially consistent 3D scene generation. Given a partially observed scene and target camera poses, E3G directly synthesizes sparse panoramas at the requested viewpoints. Our key design is to jointly denoise these panoramas on a cylindrical equal-area (CEA) grid, coordinating completion across views while avoiding intermediate frames and reducing polar oversampling, thereby improving generation efficiency. Target-aligned geometric renderings guide this process, with CEA-RoPE encoding spherical relationships to preserve panoramic continuity and local structure. We further apply few-step distillation to substantially accelerate generation while retaining cross-view consistency. Experiments on indoor and outdoor scenes show higher visual fidelity and cross-view geometric consistency with substantially faster generation than the compared video baselines. Code and dataset will be released."
+    },
+    {
+      "arxiv_id": "2612.51199",
+      "source": "arxiv",
+      "title": "FIRST: Faithful, Interactive, Realistic, Simulation-ready Twins",
+      "authors": [
+        "Gyeongrak Choe",
+        "Yeonsoo Park",
+        "Jeonghwa Heo",
+        "Jonguk Cheon",
+        "H. Jin Kim",
+        "Youngseok Jang"
+      ],
+      "url": "https://arxiv.org/abs/2612.51199",
+      "pdf_url": "https://arxiv.org/pdf/2612.51199v1",
+      "abstract": "Interactive digital twins must remain faithful to the captured world, even under physics and object rearrangement. Yet existing methods alter the observed geometry and appearance, leave objects incomplete, or produce physically unstable scenes. We present FIRST, a framework that reconstructs faithful, photorealistic, and simulation-ready indoor digital twins from a single RGB video. Our key idea is to preserve observed surfaces while completing unseen regions consistently with their surroundings. We reconstruct instance-level meshes and Gaussian splats, and build a Structure Graph encoding physical relations between objects. Generative priors complete the unseen geometry, which we refine under observation, contact, and support constraints to obtain complete, physically stable objects. We then jointly fit mesh-anchored Gaussians to real images and geometry-grounded synthesized views, extending the observed appearance consistently to unseen surfaces. On ScanNet++ and Seasoned Place, FIRST outperforms state-of-the-art baselines in instance matching recall and rendering quality while preserving reconstruction fidelity after physics simulation. Object rearrangement tests on Seasoned Place further validate the geometry and appearance of newly revealed surfaces.",
+      "tldr": "Interactive digital twins must remain faithful to the captured world, even under physics and object rearrangement. Yet existing methods alter the observed geometry and appearance, leave objects incomplete, or produce physically unstable scenes. We present FIRST, a framework that reconstructs faithful, photorealistic, and simulation-ready indoor digital twins from a single RGB video. Our key idea is to preserve observed surfaces while completing unseen regions consistently with their surroundings. We reconstruct instance-level meshes and Gaussian splats, and build a Structure Graph encoding physical relations between objects. Generative priors complete the unseen geometry, which we refine under observation, contact, and support constraints to obtain complete, physically stable objects. We then jointly fit mesh-anchored Gaussians to real images and geometry-grounded synthesized views, extending the observed appearance consistently to unseen surfaces. On ScanNet++ and Seasoned Place, FIRST outperforms state-of-the-art baselines in instance matching recall and rendering quality while preserving reconstruction fidelity after physics simulation. Object rearrangement tests on Seasoned Place further validate the geometry and appearance of newly revealed surfaces."
+    },
+    {
+      "arxiv_id": "2612.50274",
+      "source": "arxiv",
+      "title": "TwinRecon: Unposed Generative Reconstruction via Coupled Shape-Pointmap Diffusion",
+      "authors": [
+        "Jinjian Zhao",
+        "Jiahao Chang",
+        "Yushuang Wu",
+        "Xianzu Wu",
+        "Yan-Pei Cao",
+        "Zi-Xin Zou",
+        "Xiaoguang Han"
+      ],
+      "url": "https://arxiv.org/abs/2612.50274",
+      "pdf_url": "https://arxiv.org/pdf/2612.50274v1",
+      "abstract": "Reconstructing 3D objects from sparse, unposed multi-view images requires accurate camera pose recovery grounded in visible pixels and global generative priors to complete unobserved regions. Recent hybrid pipelines condition 3D diffusion models on features extracted from unposed, feed-forward reconstructors. However, treating dense 2D-3D correspondences as decoupled, static conditions leads to inherent coordinate inconsistencies. This separation necessitates brittle, multi-stage alignment processes and precludes deep spatial synchronization between the estimated poses and the generated geometry. We introduce TwinRecon, a generative framework that reformulates sparse, unposed 3D reconstruction as the joint diffusion of 3D canonical geometry and dense pixel-aligned pointmaps. By explicitly modeling view-dependent observations and 3D generation within a shared canonical space, TwinRecon enables a mutually reinforcing generation process. We achieve this via a dual-branch Diffusion Transformer (DiT) equipped with shared self-attention and modality-specific conditioning. Throughout the denoising trajectory, pointmaps anchor the geometry to localized pixel-level evidence, while the global 3D geometry prior provides structural coherence and enforces cross-view consistency. This coupled evolution ensures the recovered geometry is precisely synchronized with the input pixels, yielding robust camera pose recovery via standard PnP optimization. Extensive experiments on OmniObject3D and Dora-bench demonstrate that TwinRecon establishes a new state-of-the-art in both geometric fidelity and pose accuracy. Furthermore, our generated pointmaps serve as a robust primitive for downstream graphics tasks, enabling seamless texture baking and instance-level scene composition from in-the-wild inputs.",
+      "tldr": "Reconstructing 3D objects from sparse, unposed multi-view images requires accurate camera pose recovery grounded in visible pixels and global generative priors to complete unobserved regions. Recent hybrid pipelines condition 3D diffusion models on features extracted from unposed, feed-forward reconstructors. However, treating dense 2D-3D correspondences as decoupled, static conditions leads to inherent coordinate inconsistencies. This separation necessitates brittle, multi-stage alignment processes and precludes deep spatial synchronization between the estimated poses and the generated geometry. We introduce TwinRecon, a generative framework that reformulates sparse, unposed 3D reconstruction as the joint diffusion of 3D canonical geometry and dense pixel-aligned pointmaps. By explicitly modeling view-dependent observations and 3D generation within a shared canonical space, TwinRecon enables a mutually reinforcing generation process. We achieve this via a dual-branch Diffusion Transformer (DiT) equipped with shared self-attention and modality-specific conditioning. Throughout the denoising trajectory, pointmaps anchor the geometry to localized pixel-level evidence, while the global 3D geometry prior provides structural coherence and enforces cross-view consistency. This coupled evolution ensures the recovered geometry is precisely synchronized with the input pixels, yielding robust camera pose recovery via standard PnP optimization. Extensive experiments on OmniObject3D and Dora-bench demonstrate that TwinRecon establishes a new state-of-the-art in both geometric fidelity and pose accuracy. Furthermore, our generated pointmaps serve as a robust primitive for downstream graphics tasks, enabling seamless texture baking and instance-level scene composition from in-the-wild inputs."
+    }
+  ]
+}
